@@ -1,44 +1,37 @@
-# Python environments
+# Python
 .venv/
 venv/
-backend/.venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.hypothesis/
 
-# Node dependencies and builds
+# Node
 node_modules/
-frontend/node_modules/
 frontend/dist/
 frontend/coverage/
 
-# Environment secrets
+# Secrets / local configuration
 .env
 .env.*
 !.env.example
-backend/.env
-frontend/.env
 
-# Local data and databases
+# Local data: databases, SQLite sidecars, import artefacts, the GTFS ZIP (obtain separately; see README)
 backend/data/*
 !backend/data/.gitkeep
-*.db
-*.sqlite
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
 *.sqlite3-journal
 *.sqlite3.*
+*.db
 
-# Logs
+# Logs and OS/editor noise
 *.log
 logs/
-
-# OS and editor files
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
+.hypothesis/
