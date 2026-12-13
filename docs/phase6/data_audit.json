@@ -1,0 +1,22 @@
+{
+  "candidate_passenger_files_on_disk": [],
+  "crowd_store": {
+    "store": "absent",
+    "case": "D",
+    "case_description": "No genuine passenger data available: no crowd store exists.",
+    "real_events": 0,
+    "can_compute": [],
+    "blocked": [
+      "onboard load",
+      "occupancy",
+      "historical profiles",
+      "predictions"
+    ],
+    "needs": [
+      "Boarding and alighting counts per stop event (or on-board counts) with a GTFS trip_id, or a vehicle id plus a vehicle->trip duty roster, or a GTFS route_id with stop_id and timestamps.",
+      "A stated starting load (or a documented empty departure) for every trip, otherwise on-board load stays unknown.",
+      "Vehicle capacity by vehicle id (otherwise only passenger counts, never occupancy percentages).",
+      "Enough history for profiles (>=5 observations per segment/weekday/time bucket) and >=14 service dates to measure any prediction."
+    ]
+  }
+}

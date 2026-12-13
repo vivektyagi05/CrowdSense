@@ -86,3 +86,8 @@ GET /gtfs/summary             -> 2,554 shapes / 765,633 points, 0 calendar excep
 These endpoints describe the **planned timetable**. They contain no vehicle positions, delays or cancellations, no
 ticket (ETM) data, no historical passenger loads and no live crowd information. `GET /gtfs/summary` repeats this in
 `data_scope`, and `/stops/{id}/departures` carries a `notice` that times are scheduled, not predicted.
+
+
+## Phase 5 journey planner
+
+See [phase5/API.md](phase5/API.md): `GET /api/v1/journeys/plan`, `/journeys/plan/{journey_id}`, `/journeys/plan/config`.

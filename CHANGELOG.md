@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 5 — Transit Journey Engine
+
+* New `app/routing/` engine: direct + one-transfer scheduled journeys from real GTFS, service-day/midnight-aware, transfer feasibility (coordinates, never names), five ranking strategies, stateless re-validated journey ids.
+* New endpoints `GET /api/v1/journeys/plan`, `/journeys/plan/{id}`, `/journeys/plan/config` (the Phase 3 `/journeys` is unchanged).
+* Frontend: results page and a multi-leg journey detail (timeline + map, leg selection, phone Itinerary/Map switch) on the planner; legacy single-trip detail links still work.
+* Fixed (pre-existing): MapLibre worker missing from the production build; collapsed map container.
+* Docs: `docs/phase5/`. Tests: backend 570 (+9 real-feed), frontend 249 (253 live). Real-browser QA: 76/76 checks.
+
 ## Phase 4: geospatial platform, real route geometry, smart place discovery
 
 All API changes are additive (see `docs/phase4/API_CHANGES.md`); no Phase 3 test was removed or weakened.
@@ -87,3 +95,7 @@ See `docs/phase4/GAPS.md`: notably **no real browser was available, so visual/We
 
 ### Tests
 * Backend: pytest suite (config, DB lifecycle, archive validation, importer safety, API). Frontend: Vitest + Testing Library.
+
+## Phase 6: Crowd Intelligence Engine
+- Separate crowd store; ingestion, GTFS trip mapping, load reconstruction, occupancy, profiles, prediction evaluation (`python -m scripts.crowd`).
+- Journey/leg/segment crowd in the planner API; UI badges, per-segment timeline and map overlay. Decision gate: Case D, no real passenger data; all real-data outputs unavailable. See `docs/phase6/`.

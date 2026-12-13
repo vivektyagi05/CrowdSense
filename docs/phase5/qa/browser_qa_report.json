@@ -1,0 +1,442 @@
+{
+ "checks": [
+  {
+   "name": "320px home has no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 320, 'iw': 320}"
+  },
+  {
+   "name": "320px home states direct+one-transfer scope",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "320px results rendered journeys",
+   "ok": true,
+   "detail": "29"
+  },
+  {
+   "name": "320px results no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 320, 'iw': 320}"
+  },
+  {
+   "name": "320px transfer chain with walk is shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "320px fastest label shown once",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "320px map PIXELS show leg 1 (blue), leg 2 (orange) and the transfer marker",
+   "ok": true,
+   "detail": "{'blue': 789, 'orange': 538, 'magenta': 264}"
+  },
+  {
+   "name": "320px detail no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 320, 'iw': 320}"
+  },
+  {
+   "name": "320px map canvas has size",
+   "ok": true,
+   "detail": "{'x': 17, 'y': 462.359375, 'width': 286, 'height': 395}"
+  },
+  {
+   "name": "320px map canvas fills its frame (no collapsed 300px canvas)",
+   "ok": true,
+   "detail": "{'canvasH': 395, 'frameH': 396.796875, 'canvasW': 286, 'frameW': 288}"
+  },
+  {
+   "name": "320px two bus legs + a walk block",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "320px selecting a leg on a phone jumps to the map view",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "320px selecting leg 2 marks it pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "375px home has no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 375, 'iw': 375}"
+  },
+  {
+   "name": "375px home states direct+one-transfer scope",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "375px results rendered journeys",
+   "ok": true,
+   "detail": "29"
+  },
+  {
+   "name": "375px results no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 375, 'iw': 375}"
+  },
+  {
+   "name": "375px transfer chain with walk is shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "375px fastest label shown once",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "375px map PIXELS show leg 1 (blue), leg 2 (orange) and the transfer marker",
+   "ok": true,
+   "detail": "{'blue': 1124, 'orange': 777, 'magenta': 377}"
+  },
+  {
+   "name": "375px detail no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 375, 'iw': 375}"
+  },
+  {
+   "name": "375px map canvas has size",
+   "ok": true,
+   "detail": "{'x': 17, 'y': 441.375, 'width': 341, 'height': 501}"
+  },
+  {
+   "name": "375px map canvas fills its frame (no collapsed 300px canvas)",
+   "ok": true,
+   "detail": "{'canvasH': 501, 'frameH': 503.4375, 'canvasW': 341, 'frameW': 343}"
+  },
+  {
+   "name": "375px two bus legs + a walk block",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "375px selecting a leg on a phone jumps to the map view",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "375px selecting leg 2 marks it pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "768px home has no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 768, 'iw': 768}"
+  },
+  {
+   "name": "768px home states direct+one-transfer scope",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "768px results rendered journeys",
+   "ok": true,
+   "detail": "29"
+  },
+  {
+   "name": "768px results no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 768, 'iw': 768}"
+  },
+  {
+   "name": "768px transfer chain with walk is shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "768px fastest label shown once",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "768px map PIXELS show leg 1 (blue), leg 2 (orange) and the transfer marker",
+   "ok": true,
+   "detail": "{'blue': 1512, 'orange': 1428, 'magenta': 347}"
+  },
+  {
+   "name": "768px detail no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 768, 'iw': 768}"
+  },
+  {
+   "name": "768px map canvas has size",
+   "ok": true,
+   "detail": "{'x': 25, 'y': 299.015625, 'width': 718, 'height': 530}"
+  },
+  {
+   "name": "768px map canvas fills its frame (no collapsed 300px canvas)",
+   "ok": true,
+   "detail": "{'canvasH': 530, 'frameH': 532.46875, 'canvasW': 718, 'frameW': 720}"
+  },
+  {
+   "name": "768px two bus legs + a walk block",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "768px selecting leg 2 marks it pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1024px home has no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 1024, 'iw': 1024}"
+  },
+  {
+   "name": "1024px home states direct+one-transfer scope",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1024px results rendered journeys",
+   "ok": true,
+   "detail": "29"
+  },
+  {
+   "name": "1024px results no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 1024, 'iw': 1024}"
+  },
+  {
+   "name": "1024px transfer chain with walk is shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1024px fastest label shown once",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1024px map PIXELS show leg 1 (blue), leg 2 (orange) and the transfer marker",
+   "ok": true,
+   "detail": "{'blue': 1527, 'orange': 1451, 'magenta': 345}"
+  },
+  {
+   "name": "1024px detail no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 1024, 'iw': 1024}"
+  },
+  {
+   "name": "1024px map canvas has size",
+   "ok": true,
+   "detail": "{'x': 25, 'y': 283.0625, 'width': 550, 'height': 536}"
+  },
+  {
+   "name": "1024px map canvas fills its frame (no collapsed 300px canvas)",
+   "ok": true,
+   "detail": "{'canvasH': 536, 'frameH': 537.59375, 'canvasW': 550, 'frameW': 552}"
+  },
+  {
+   "name": "1024px two bus legs + a walk block",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "1024px selecting leg 2 marks it pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440px home has no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "1440px home states direct+one-transfer scope",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440px results rendered journeys",
+   "ok": true,
+   "detail": "29"
+  },
+  {
+   "name": "1440px results no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "1440px transfer chain with walk is shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440px fastest label shown once",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440px map PIXELS show leg 1 (blue), leg 2 (orange) and the transfer marker",
+   "ok": true,
+   "detail": "{'blue': 1827, 'orange': 1786, 'magenta': 385}"
+  },
+  {
+   "name": "1440px detail no horizontal overflow",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "1440px map canvas has size",
+   "ok": true,
+   "detail": "{'x': 165, 'y': 284.53125, 'width': 628, 'height': 628}"
+  },
+  {
+   "name": "1440px map canvas fills its frame (no collapsed 300px canvas)",
+   "ok": true,
+   "detail": "{'canvasH': 628, 'frameH': 630, 'canvasW': 628, 'frameW': 630.1875}"
+  },
+  {
+   "name": "1440px two bus legs + a walk block",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "1440px selecting leg 2 marks it pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "WebGL available in this headless browser",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "autocomplete: keyboard selects real stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "search via form lands on /journeys with URL state",
+   "ok": true,
+   "detail": "http://localhost:5173/journeys?from=212&to=216&departure=2026-11-11T08%3A00"
+  },
+  {
+   "name": "same origin/destination is rejected with a message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "empty state shows backend message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "API failure shows an error with Retry, not an empty result",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Retry recovers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slow network: loading state shown, then results",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "direct detail has exactly one bus leg and no transfer block",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "timeline stop hover highlights a row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sort by fewest transfers puts a direct journey first",
+   "ok": true,
+   "detail": "08:28\n08:38\n\n10 min\n\nFastest\nFewest transfers\nLeast walking\nBalanced\n\n114UP\nBang"
+  },
+  {
+   "name": "compare table opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "large result set (busiest stops) renders",
+   "ok": true,
+   "detail": "30"
+  },
+  {
+   "name": "no unnamed interactive controls on results",
+   "ok": true,
+   "detail": "0"
+  }
+ ],
+ "console_errors": [
+  "[320] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[320] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[375] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[375] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[768] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[768] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[1024] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[1024] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[1440] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[1440] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[flows] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[flows] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[flows] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[flows] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[flows] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[flows] Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "[flows] Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "[flows] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[flows] Failed to load resource: net::ERR_FAILED",
+  "[flows] Failed to load resource: net::ERR_FAILED",
+  "[flows] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[flows] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[flows] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "[flows] Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "[a11y] Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+ ],
+ "failed_requests": [
+  "[320] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[320] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[375] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[375] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[768] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[768] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[1024] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[1024] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[1440] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[1440] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[flows] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[flows] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[flows] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[flows] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[flows] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[flows] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[flows] GET http://127.0.0.1:8000/api/v1/journeys/plan?origin_stop_id=106&destination_stop_id=216&departure=2026-11-11T08%3A00&max_results=30 net::ERR_FAILED",
+  "[flows] GET http://127.0.0.1:8000/api/v1/journeys/plan?origin_stop_id=106&destination_stop_id=216&departure=2026-11-11T08%3A00&max_results=30 net::ERR_FAILED",
+  "[flows] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[flows] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[flows] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED",
+  "[a11y] GET https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap net::ERR_NAME_NOT_RESOLVED"
+ ],
+ "screens": [],
+ "summary": {
+  "passed": 76,
+  "failed": 0,
+  "console_errors": 25,
+  "failed_requests": 22
+ }
+}
