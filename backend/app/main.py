@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.api import gtfs, health, journeys, network, stops
+from app.api import crowd, gtfs, health, journeys, network, planner, stops
 from app.api.error_handlers import register_error_handlers
 from app.config import Settings
 from app.db import DatabaseUnavailableError, open_connection
@@ -64,7 +64,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["*"],
     )
     register_error_handlers(app)
-    for router in (health.router, stops.router, network.router, gtfs.router, journeys.router):
+    for router in (health.router, stops.router, network.router, gtfs.router, journeys.router, planner.router, crowd.router):
         app.include_router(router, prefix=API_PREFIX)
     return app
 

@@ -43,3 +43,21 @@ def get_db_v2(conn: sqlite3.Connection = Depends(get_db)) -> sqlite3.Connection:
         raise AppError(503, "schema_outdated",
                        "The GTFS database was built by an older importer. Run: python -m scripts.import_gtfs")
     return conn
+
+
+def get_crowd_ctx(request: Request):
+    """Phase 6: a request-scoped crowd context. A missing crowd store is NOT an error: crowd is simply 'not connected'."""
+    from app.crowd.journey import CrowdContext
+    from app.crowd.store import CrowdStoreUnavailable, open_store
+    settings = get_settings(request)
+    ctx = CrowdContext(conn=None, allow_synthetic=settings.crowd_allow_synthetic)
+    try:
+        if settings.crowd_database_path is not None:
+            ctx.conn = open_store(settings.crowd_database_path, read_only=True)
+    except (CrowdStoreUnavailable, Exception):   # noqa: BLE001 - a broken crowd store must never break journey planning
+        ctx.conn = None
+    try:
+        yield ctx
+    finally:
+        if ctx.conn is not None:
+            ctx.conn.close()

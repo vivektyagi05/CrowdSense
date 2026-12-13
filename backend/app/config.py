@@ -51,6 +51,10 @@ class Settings:
     gtfs_zip: Path
     cors_allowed_origins: tuple[str, ...]
     log_level: str
+    # Phase 6: passenger/crowd data lives in its OWN database file so a GTFS re-import (which atomically replaces the
+    # GTFS database) can never delete passenger observations.
+    crowd_database_path: Path | None = None
+    crowd_allow_synthetic: bool = False
 
     @property
     def is_production(self) -> bool:
@@ -105,6 +109,17 @@ class Settings:
             errors.append(f"DATABASE_PATH points at a directory, not a file: {database_path}")
 
         gtfs_zip = _resolve_path(merged.get("GTFS_ZIP"), DEFAULT_GTFS_ZIP, base_dir)
+        crowd_default = database_path.with_name("crowd.sqlite3")
+        crowd_database_path = _resolve_path(merged.get("CROWD_DATABASE_PATH"), crowd_default, base_dir)
+        if crowd_database_path.is_dir():
+            errors.append(f"CROWD_DATABASE_PATH points at a directory, not a file: {crowd_database_path}")
+        if crowd_database_path == database_path:
+            errors.append("CROWD_DATABASE_PATH must differ from DATABASE_PATH (a GTFS import replaces the GTFS database file)")
+        allow_syn = merged.get("CROWD_ALLOW_SYNTHETIC", "false").strip().lower()
+        if allow_syn not in ("true", "false", "1", "0", ""):
+            errors.append(f"CROWD_ALLOW_SYNTHETIC must be true or false (got {allow_syn!r})")
+        if allow_syn in ("true", "1") and app_env == "production":
+            errors.append("CROWD_ALLOW_SYNTHETIC must not be enabled when APP_ENV=production")
 
         raw_origins = merged.get("CORS_ALLOWED_ORIGINS")
         origins: tuple[str, ...] = DEFAULT_CORS_ORIGINS
@@ -127,6 +142,8 @@ class Settings:
             gtfs_zip=gtfs_zip,
             cors_allowed_origins=origins,
             log_level=log_level,
+            crowd_database_path=crowd_database_path,
+            crowd_allow_synthetic=allow_syn in ("true", "1"),
         )
 
 
