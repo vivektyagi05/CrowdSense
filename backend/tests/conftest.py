@@ -68,3 +68,27 @@ def full_client(full_settings: Settings, full_zip: Path) -> TestClient:
     """API over a database built from the complete synthetic feed (all supported files)."""
     import_gtfs(full_zip, full_settings.database_path, promote_retries=0)
     return TestClient(create_app(full_settings), raise_server_exceptions=False)
+
+
+@pytest.fixture(scope="session")
+def transit_settings(tmp_path_factory) -> Settings:
+    """Phase 5: the synthetic transit world (tests/transit_world.py) imported once per session."""
+    from tests.transit_world import feed
+    base = tmp_path_factory.mktemp("transit")
+    zip_path = build_zip(base / "world.zip", base=feed())
+    s = Settings.from_env({"APP_ENV": "test", "DATABASE_PATH": str(base / "db" / "world.sqlite3"), "GTFS_ZIP": str(zip_path)})
+    import_gtfs(zip_path, s.database_path, promote_retries=0)
+    return s
+
+
+@pytest.fixture(scope="session")
+def tw_client(transit_settings: Settings) -> TestClient:
+    return TestClient(create_app(transit_settings), raise_server_exceptions=False)
+
+
+@pytest.fixture
+def tw_conn(transit_settings: Settings):
+    from app.db import connect
+    conn = connect(transit_settings.database_path, read_only=True)
+    yield conn
+    conn.close()
