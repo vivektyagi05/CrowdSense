@@ -115,3 +115,15 @@
 .combo__group { padding: var(--space-2) var(--space-3) var(--space-1); font-size: var(--text-sm); border-top: 1px solid var(--border); background: var(--surface-sunken); cursor: default; }
 .combo__option--member { padding-left: var(--space-5); border-left: 3px solid var(--border-strong); }
 .combo__tag { font-size: var(--text-xs); font-weight: 500; color: var(--amber-700); background: var(--amber-50); border-radius: var(--radius-pill); padding: 1px 8px; margin-left: var(--space-2); }
+
+/* Phase 6: crowd by segment */
+.crowd-status--available { border-left: 4px solid var(--crowd-accent, #1a7f37); }
+.crowd-status[data-level="moderate"] { --crowd-accent: #b7791f; }
+.crowd-status[data-level="high"] { --crowd-accent: #c2410c; }
+.crowd-status[data-level="very_high"] { --crowd-accent: #9b1c1c; }
+.crowd-synthetic { margin: 0 0 .25rem; padding: .25rem .5rem; background: #fff4cc; color: #4a3b00; border-radius: 4px; }
+.leg__crowd { margin-top: .5rem; }
+.crowd-segments { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .5rem; }
+.crowd-seg { display: grid; grid-template-columns: 6px 1fr; column-gap: .6rem; row-gap: .1rem; }
+.crowd-seg__swatch { grid-row: 1 / span 3; border-radius: 3px; }
+.crowd-seg__why { font-size: .85em; }

@@ -3,13 +3,18 @@
 // the app knows about it is the small contract returned by createMapAdapter(), so tests can replace it at this boundary.
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+// MapLibre 6 loads its worker from a URL. Importing it with `?url` makes the bundler emit the file into dist/assets and gives
+// us its hashed address; without this the production build never shipped the worker and every map stayed on "Loading map…".
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { NCR_CENTER } from '../../lib/geo.js';
 
 /** A style with no tiles: draws only our own GeoJSON layers. Used when no style is configured or the tiles fail. */
+maplibregl.setWorkerUrl?.(workerUrl);
+
 export const BLANK_STYLE = { version: 8, name: 'crowdsense-blank', sources: {}, layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#e9edf1' } }] };
 
-export const COLORS = { board: '#146c2e', alight: '#b3261e', current: '#b45309', sibling: '#0e7490', stop: '#1f4e8c', line: '#1f4e8c', casing: '#ffffff', user: '#6d28d9', halo: '#ffffff', accuracy: '#6d28d9' };
-const OWN_SOURCES = new Set(['stops', 'line', 'origin', 'accuracy']);
+export const COLORS = { transfer: '#a21caf', board: '#146c2e', alight: '#b3261e', current: '#b45309', sibling: '#0e7490', stop: '#1f4e8c', line: '#1f4e8c', casing: '#ffffff', user: '#6d28d9', halo: '#ffffff', accuracy: '#6d28d9' };
+const OWN_SOURCES = new Set(['stops', 'line', 'lines', 'crowd', 'origin', 'accuracy']);
 const empty = { type: 'FeatureCollection', features: [] };
 
 /**
@@ -25,7 +30,7 @@ const empty = { type: 'FeatureCollection', features: [] };
  * @param {(err:Error)=>void} [o.onFatalError]
  */
 export function createMapAdapter({ container, styleUrl = '', reducedMotion = false, onStopClick, onStopHover, onPickPoint, onReady, onBasemapError, onFatalError }) {
-  let data = { stops: empty, line: null, origin: null, accuracy: null };
+  let data = { stops: empty, line: null, lines: null, crowd: null, origin: null, accuracy: null };
   let selected = '';
   let usingBasemap = Boolean(styleUrl);
   let basemapFailed = false;
@@ -44,17 +49,22 @@ export function createMapAdapter({ container, styleUrl = '', reducedMotion = fal
   const addLayers = () => {
     if (destroyed) return;
     const add = (id, src) => { if (!map.getSource(id)) map.addSource(id, { type: 'geojson', data: src }); };
-    add('accuracy', empty); add('line', empty); add('stops', empty); add('origin', empty);
+    add('accuracy', empty); add('line', empty); add('lines', empty); add('crowd', empty); add('stops', empty); add('origin', empty);
     const layer = (def) => { if (!map.getLayer(def.id)) map.addLayer(def); };
     layer({ id: 'accuracy-fill', type: 'fill', source: 'accuracy', paint: { 'fill-color': COLORS.accuracy, 'fill-opacity': 0.12 } });
     layer({ id: 'accuracy-line', type: 'line', source: 'accuracy', paint: { 'line-color': COLORS.accuracy, 'line-width': 1.5, 'line-dasharray': [2, 2] } });
     layer({ id: 'line-casing', type: 'line', source: 'line', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': COLORS.casing, 'line-width': 9 } });
     layer({ id: 'line', type: 'line', source: 'line', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': COLORS.line, 'line-width': 5 } });
+    // Phase 5: one line per bus leg, coloured by the leg (property `color`), emphasised when selected, dimmed when another leg is.
+    layer({ id: 'lines-casing', type: 'line', source: 'lines', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': COLORS.casing, 'line-width': ['case', ['get', 'selected'], 11, 9], 'line-opacity': ['case', ['get', 'dimmed'], 0.5, 1] } });
+    layer({ id: 'lines', type: 'line', source: 'lines', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['case', ['get', 'selected'], 7, 5], 'line-opacity': ['case', ['get', 'dimmed'], 0.4, 1] } });
+    // Phase 6: segments that HAVE crowd data, drawn from their own geometry over the neutral base line.
+    layer({ id: 'crowd-lines', type: 'line', source: 'crowd', layout: { 'line-cap': 'butt', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 7, 'line-opacity': ['case', ['get', 'dimmed'], 0.4, 1] } });
     layer({
       id: 'stops-circle', type: 'circle', source: 'stops',
       paint: {
-        'circle-radius': ['match', ['get', 'role'], 'board', 9, 'alight', 9, 'current', 9, 6],
-        'circle-color': ['match', ['get', 'role'], 'board', COLORS.board, 'alight', COLORS.alight, 'current', COLORS.current, 'sibling', COLORS.sibling, COLORS.stop],
+        'circle-radius': ['match', ['get', 'role'], 'board', 9, 'alight', 9, 'current', 9, 'transfer', 10, 6],
+        'circle-color': ['match', ['get', 'role'], 'board', COLORS.board, 'alight', COLORS.alight, 'current', COLORS.current, 'transfer', COLORS.transfer, 'sibling', COLORS.sibling, COLORS.stop],
         'circle-stroke-color': COLORS.halo, 'circle-stroke-width': 2.5,
       },
     });
@@ -67,6 +77,8 @@ export function createMapAdapter({ container, styleUrl = '', reducedMotion = fal
     if (destroyed || !map.isStyleLoaded?.() && !map.getSource('stops')) return;
     map.getSource('stops')?.setData(data.stops ?? empty);
     map.getSource('line')?.setData(data.line ?? empty);
+    map.getSource('lines')?.setData(data.lines ?? empty);
+    map.getSource('crowd')?.setData(data.crowd ?? empty);
     map.getSource('origin')?.setData(data.origin ?? empty);
     map.getSource('accuracy')?.setData(data.accuracy ?? empty);
     if (map.getLayer('stops-selected')) map.setFilter('stops-selected', ['==', ['get', 'stopId'], selected]);
@@ -97,7 +109,7 @@ export function createMapAdapter({ container, styleUrl = '', reducedMotion = fal
 
   return {
     /** data = { stops, line, origin, accuracy }: GeoJSON exactly as built by lib/geo.js */
-    setData(next) { data = { stops: next.stops ?? empty, line: next.line ?? null, origin: next.origin ?? null, accuracy: next.accuracy ?? null }; pushData(); },
+    setData(next) { data = { stops: next.stops ?? empty, line: next.line ?? null, lines: next.lines ?? null, crowd: next.crowdLines ?? null, origin: next.origin ?? null, accuracy: next.accuracy ?? null }; pushData(); },
     setSelected(id) { selected = id ?? ''; if (map.getLayer('stops-selected')) map.setFilter('stops-selected', ['==', ['get', 'stopId'], selected]); },
     fitBounds(bounds, { padding = 48, maxZoom = 16 } = {}) {
       if (!bounds) return;

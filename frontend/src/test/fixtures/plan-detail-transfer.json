@@ -1,0 +1,301 @@
+{
+ "id": "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMjUiLDgsMTBdLFsiMTUwNF8wOF8wNSIsMjcsMzNdXQ",
+ "service_date": "2026-11-11",
+ "departure": "2026-11-11T08:35:44",
+ "arrival": "2026-11-11T08:49:56",
+ "origin": {
+  "stop_id": "106",
+  "stop_name": "Banglow Road / Police Station Roop Nagar",
+  "stop_lat": 28.684767,
+  "stop_lon": 77.203767
+ },
+ "destination": {
+  "stop_id": "216",
+  "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+  "stop_lat": 28.70274039274613,
+  "stop_lon": 77.19380453467598
+ },
+ "metrics": {
+  "duration_s": 852,
+  "in_vehicle_s": 608,
+  "waiting_s": 244,
+  "walking_m": 0,
+  "walking_s": 0,
+  "transfers": 1,
+  "route_count": 2,
+  "leg_count": 3,
+  "wait_before_departure_s": 0
+ },
+ "legs": [
+  {
+   "type": "bus",
+   "route": {
+    "route_id": "2999",
+    "route_short_name": "D-0002(-)DOWN",
+    "route_long_name": "D-0002(-)DOWN",
+    "display_name": "D-0002(-)DOWN"
+   },
+   "trip_id": "2999_08_25",
+   "board": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "alight": {
+    "stop_id": "632",
+    "stop_name": "Daulat Ram Collage",
+    "stop_lat": 28.68811543696251,
+    "stop_lon": 77.20639492136038
+   },
+   "board_sequence": 8,
+   "alight_sequence": 10,
+   "intermediate_stop_count": 1,
+   "in_vehicle_s": 92,
+   "stops": [
+    {
+     "stop_id": "106",
+     "stop_name": "Banglow Road / Police Station Roop Nagar",
+     "stop_lat": 28.684767,
+     "stop_lon": 77.203767,
+     "stop_sequence": 8,
+     "arrival": "2026-11-11T08:35:44",
+     "departure": "2026-11-11T08:35:44",
+     "role": "board"
+    },
+    {
+     "stop_id": "631",
+     "stop_name": "Maurice Nagar II",
+     "stop_lat": 28.6865,
+     "stop_lon": 77.205567,
+     "stop_sequence": 9,
+     "arrival": "2026-11-11T08:36:36",
+     "departure": "2026-11-11T08:36:36",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "632",
+     "stop_name": "Daulat Ram Collage",
+     "stop_lat": 28.68811543696251,
+     "stop_lon": 77.20639492136038,
+     "stop_sequence": 10,
+     "arrival": "2026-11-11T08:37:16",
+     "departure": "2026-11-11T08:37:16",
+     "role": "alight"
+    }
+   ],
+   "geometry": {
+    "status": "ok",
+    "coordinates": [
+     [
+      77.20377,
+      28.684754
+     ],
+     [
+      77.204643,
+      28.684931
+     ],
+     [
+      77.20488,
+      28.685099
+     ],
+     [
+      77.20642,
+      28.688106
+     ]
+    ],
+    "data_basis": "gtfs_shape",
+    "point_count_returned": 4,
+    "tolerance_m": 5.0,
+    "length_m": 483.7
+   },
+   "departure": "2026-11-11T08:35:44",
+   "arrival": "2026-11-11T08:37:16",
+   "duration_s": 92
+  },
+  {
+   "type": "transfer",
+   "geometry": {
+    "status": "not_applicable",
+    "reason": "No pedestrian network is published; no walking path is drawn.",
+    "coordinates": []
+   },
+   "departure": "2026-11-11T08:37:16",
+   "arrival": "2026-11-11T08:41:20",
+   "duration_s": 244,
+   "kind": "same_stop",
+   "from_stop": {
+    "stop_id": "632",
+    "stop_name": "Daulat Ram Collage",
+    "stop_lat": 28.68811543696251,
+    "stop_lon": 77.20639492136038
+   },
+   "to_stop": {
+    "stop_id": "632",
+    "stop_name": "Daulat Ram Collage",
+    "stop_lat": 28.68811543696251,
+    "stop_lon": 77.20639492136038
+   },
+   "straight_line_m": 0.0,
+   "walking_distance_m": 0,
+   "walking_duration_s": 0,
+   "wait_duration_s": 244,
+   "slack_s": 64,
+   "distance_basis": "straight_line_estimate"
+  },
+  {
+   "type": "bus",
+   "route": {
+    "route_id": "1504",
+    "route_short_name": "100AUP",
+    "route_long_name": "100AUP",
+    "display_name": "100AUP"
+   },
+   "trip_id": "1504_08_05",
+   "board": {
+    "stop_id": "632",
+    "stop_name": "Daulat Ram Collage",
+    "stop_lat": 28.68811543696251,
+    "stop_lon": 77.20639492136038
+   },
+   "alight": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "board_sequence": 27,
+   "alight_sequence": 33,
+   "intermediate_stop_count": 5,
+   "in_vehicle_s": 516,
+   "stops": [
+    {
+     "stop_id": "632",
+     "stop_name": "Daulat Ram Collage",
+     "stop_lat": 28.68811543696251,
+     "stop_lon": 77.20639492136038,
+     "stop_sequence": 27,
+     "arrival": "2026-11-11T08:41:20",
+     "departure": "2026-11-11T08:41:20",
+     "role": "board"
+    },
+    {
+     "stop_id": "633",
+     "stop_name": "Shri Ram College",
+     "stop_lat": 28.6891,
+     "stop_lon": 77.2068,
+     "stop_sequence": 28,
+     "arrival": "2026-11-11T08:41:43",
+     "departure": "2026-11-11T08:41:43",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "650",
+     "stop_name": "Patel Chest",
+     "stop_lat": 28.69158755883592,
+     "stop_lon": 77.20812552897966,
+     "stop_sequence": 29,
+     "arrival": "2026-11-11T08:42:44",
+     "departure": "2026-11-11T08:42:44",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "5094",
+     "stop_name": "vijay nagar",
+     "stop_lat": 28.692598,
+     "stop_lon": 77.205789,
+     "stop_sequence": 30,
+     "arrival": "2026-11-11T08:43:35",
+     "departure": "2026-11-11T08:43:35",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "568",
+     "stop_name": "GTB Nagar / GTB Nagar Metro Station",
+     "stop_lat": 28.69836833488188,
+     "stop_lon": 77.2057709389146,
+     "stop_sequence": 31,
+     "arrival": "2026-11-11T08:45:43",
+     "departure": "2026-11-11T08:45:43",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "282",
+     "stop_name": "New Police Lines",
+     "stop_lat": 28.699194,
+     "stop_lon": 77.203386,
+     "stop_sequence": 32,
+     "arrival": "2026-11-11T08:46:33",
+     "departure": "2026-11-11T08:46:33",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "216",
+     "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+     "stop_lat": 28.70274039274613,
+     "stop_lon": 77.19380453467598,
+     "stop_sequence": 33,
+     "arrival": "2026-11-11T08:49:56",
+     "departure": "2026-11-11T08:49:56",
+     "role": "alight"
+    }
+   ],
+   "geometry": {
+    "status": "ok",
+    "coordinates": [
+     [
+      77.20642,
+      28.688106
+     ],
+     [
+      77.208214,
+      28.691778
+     ],
+     [
+      77.208015,
+      28.691799
+     ],
+     [
+      77.205627,
+      28.692698
+     ],
+     [
+      77.208702,
+      28.697294
+     ],
+     [
+      77.202423,
+      28.699522
+     ],
+     [
+      77.193815,
+      28.702761
+     ]
+    ],
+    "data_basis": "gtfs_shape",
+    "point_count_returned": 7,
+    "tolerance_m": 5.0,
+    "length_m": 2884.0
+   },
+   "departure": "2026-11-11T08:41:20",
+   "arrival": "2026-11-11T08:49:56",
+   "duration_s": 516
+  }
+ ],
+ "labels": [],
+ "ranks": {},
+ "warnings": [
+  "Tight transfer: only 1 min of margin beyond the minimum change time. A late bus would break it."
+ ],
+ "valid": true,
+ "schedule_basis": "static_gtfs_schedule",
+ "realtime": false,
+ "geometry_status": "ok",
+ "checks": [
+  "each leg is ONE trip; boarding precedes alighting in that trip's own stop sequence",
+  "the trip's service runs on the service date",
+  "boarding/alighting allowed at both stops (pickup_type/drop_off_type)",
+  "no leg passes through its own boarding or alighting stop",
+  "transfer: different trips and routes, stops identical or within the walking limit by coordinates, connection time >= estimated walking + buffer, waiting within the cap"
+ ]
+}

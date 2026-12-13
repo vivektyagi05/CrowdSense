@@ -94,3 +94,11 @@ export function formatGtfsDate(value) {
 export function formatNumber(n) {
   return n == null ? '' : new Intl.NumberFormat('en-IN').format(n);
 }
+
+/** Shift a local "YYYY-MM-DDTHH:MM" by whole minutes (pure calendar arithmetic, no browser timezone involved). */
+export function shiftDeparture(value, deltaMinutes) {
+  const m = DEPARTURE_RE.exec(value ?? '');
+  if (!m) return value;
+  const t = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5])) + deltaMinutes * 60_000;
+  return new Date(t).toISOString().slice(0, 16);
+}

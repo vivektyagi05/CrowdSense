@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // A recording fake of the parts of MapLibre the adapter uses. Real WebGL rendering is NOT exercised here (UNVERIFIED).
-const state = vi.hoisted(() => ({ maps: [] }));
+const state = vi.hoisted(() => ({ maps: [], workerUrl: null }));
 vi.mock('maplibre-gl', () => {
   class FakeMap {
     constructor(opts) {
@@ -30,7 +30,7 @@ vi.mock('maplibre-gl', () => {
     remove() { this.removed = true; }
   }
   class AttributionControl { constructor(opts) { this.kind = 'attribution'; this.opts = opts; } }
-  return { Map: FakeMap, AttributionControl };   // maplibre-gl 6 exposes NAMED exports only (no default): mirror the real module shape
+  return { Map: FakeMap, AttributionControl, setWorkerUrl: (u) => { state.workerUrl = u; } };   // maplibre-gl 6 exposes NAMED exports only (no default): mirror the real module shape
 });
 
 const { createMapAdapter, BLANK_STYLE } = await import('./mapAdapter.js');
@@ -40,6 +40,11 @@ const fc = (n) => ({ type: 'FeatureCollection', features: Array.from({ length: n
 beforeEach(() => { state.maps.length = 0; });
 
 describe('createMapAdapter', () => {
+  it('points MapLibre at a bundled worker file (regression: the production build once shipped none, leaving every map on "Loading map…")', () => {
+    expect(typeof state.workerUrl).toBe('string');
+    expect(state.workerUrl).toMatch(/maplibre-gl-worker.*\.mjs/);
+  });
+
   it('uses the configured style URL; with none it uses the tile-less BLANK_STYLE (zero third-party requests)', () => {
     createMapAdapter({ container: container(), styleUrl: 'https://tiles.example/s.json' });
     createMapAdapter({ container: container(), styleUrl: '' });
@@ -60,8 +65,8 @@ describe('createMapAdapter', () => {
   it('adds one GeoJSON source per data kind and the layer stack on style.load', () => {
     createMapAdapter({ container: container() });
     const m = state.maps[0]; m.emit('style.load');
-    expect(Object.keys(m.sources).sort()).toEqual(['accuracy', 'line', 'origin', 'stops']);
-    expect(Object.keys(m.layers)).toEqual(['accuracy-fill', 'accuracy-line', 'line-casing', 'line', 'stops-circle', 'stops-selected', 'origin-dot']);
+    expect(Object.keys(m.sources).sort()).toEqual(['accuracy', 'crowd', 'line', 'lines', 'origin', 'stops']);
+    expect(Object.keys(m.layers)).toEqual(['accuracy-fill', 'accuracy-line', 'line-casing', 'line', 'lines-casing', 'lines', 'crowd-lines', 'stops-circle', 'stops-selected', 'origin-dot']);
     expect(Object.values(m.layers).every((l) => l.type !== 'symbol')).toBe(true);   // no text layers: a tile-less style has no glyphs
   });
 

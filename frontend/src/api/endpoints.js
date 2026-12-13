@@ -83,3 +83,18 @@ export const getCluster = (clusterId) => cached(`cluster:${clusterId}`, () => ap
 
 /** Ranked, typo-tolerant search grouped by place cluster. */
 export const smartSearchStops = ({ q, limit = 8 }, options) => apiGet('/stops', { q, mode: 'smart', limit }, options);
+
+// --- Phase 5: the journey engine (direct + one-transfer journeys, ranked) --------------------------------------------
+
+/**
+ * Plan journeys. The backend owns every decision (feasibility, transfers, ranking); the UI only displays the answer.
+ * `maxResults`/`windowMinutes` are bounded server-side as well.
+ */
+export const planJourneys = ({ fromId, toId, departure, maxResults = 30, windowMinutes, maxTransfers }, options) =>
+  apiGet('/journeys/plan', {
+    origin_stop_id: fromId, destination_stop_id: toId, departure, max_results: maxResults,
+    window_minutes: windowMinutes, max_transfers: maxTransfers,
+  }, { retries: 1, ...options });
+
+/** One planned journey, re-validated by the backend, with ordered stops and real route geometry per bus leg. */
+export const getPlannedJourney = (journeyId, options) => apiGet(`/journeys/plan/${enc(journeyId)}`, {}, { retries: 1, ...options });

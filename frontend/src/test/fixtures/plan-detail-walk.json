@@ -1,0 +1,308 @@
+{
+ "id": "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMTAiLDgsMTRdLFsiMjUzMF8wN18yNSIsMzUsMzhdXQ",
+ "service_date": "2026-11-11",
+ "departure": "2026-11-11T08:20:44",
+ "arrival": "2026-11-11T08:35:11",
+ "origin": {
+  "stop_id": "106",
+  "stop_name": "Banglow Road / Police Station Roop Nagar",
+  "stop_lat": 28.684767,
+  "stop_lon": 77.203767
+ },
+ "destination": {
+  "stop_id": "216",
+  "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+  "stop_lat": 28.70274039274613,
+  "stop_lon": 77.19380453467598
+ },
+ "metrics": {
+  "duration_s": 867,
+  "in_vehicle_s": 690,
+  "waiting_s": 130,
+  "walking_m": 56,
+  "walking_s": 47,
+  "transfers": 1,
+  "route_count": 2,
+  "leg_count": 3,
+  "wait_before_departure_s": 0
+ },
+ "legs": [
+  {
+   "type": "bus",
+   "route": {
+    "route_id": "3236",
+    "route_short_name": "D-002(-)DOWN",
+    "route_long_name": "D-002(-)DOWN",
+    "display_name": "D-002(-)DOWN"
+   },
+   "trip_id": "3236_08_10",
+   "board": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "alight": {
+    "stop_id": "258",
+    "stop_name": "INS Hostel",
+    "stop_lat": 28.696197,
+    "stop_lon": 77.21214
+   },
+   "board_sequence": 8,
+   "alight_sequence": 14,
+   "intermediate_stop_count": 5,
+   "in_vehicle_s": 311,
+   "stops": [
+    {
+     "stop_id": "106",
+     "stop_name": "Banglow Road / Police Station Roop Nagar",
+     "stop_lat": 28.684767,
+     "stop_lon": 77.203767,
+     "stop_sequence": 8,
+     "arrival": "2026-11-11T08:20:44",
+     "departure": "2026-11-11T08:20:44",
+     "role": "board"
+    },
+    {
+     "stop_id": "631",
+     "stop_name": "Maurice Nagar II",
+     "stop_lat": 28.6865,
+     "stop_lon": 77.205567,
+     "stop_sequence": 9,
+     "arrival": "2026-11-11T08:21:36",
+     "departure": "2026-11-11T08:21:36",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "632",
+     "stop_name": "Daulat Ram Collage",
+     "stop_lat": 28.68811543696251,
+     "stop_lon": 77.20639492136038,
+     "stop_sequence": 10,
+     "arrival": "2026-11-11T08:22:16",
+     "departure": "2026-11-11T08:22:16",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "633",
+     "stop_name": "Shri Ram College",
+     "stop_lat": 28.6891,
+     "stop_lon": 77.2068,
+     "stop_sequence": 11,
+     "arrival": "2026-11-11T08:22:39",
+     "departure": "2026-11-11T08:22:39",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "634",
+     "stop_name": "Patel Chest",
+     "stop_lat": 28.69239763961159,
+     "stop_lon": 77.20848549266712,
+     "stop_sequence": 12,
+     "arrival": "2026-11-11T08:23:59",
+     "departure": "2026-11-11T08:23:59",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "635",
+     "stop_name": "Khalsa College",
+     "stop_lat": 28.694883,
+     "stop_lon": 77.209683,
+     "stop_sequence": 13,
+     "arrival": "2026-11-11T08:24:59",
+     "departure": "2026-11-11T08:24:59",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "258",
+     "stop_name": "INS Hostel",
+     "stop_lat": 28.696197,
+     "stop_lon": 77.21214,
+     "stop_sequence": 14,
+     "arrival": "2026-11-11T08:25:55",
+     "departure": "2026-11-11T08:25:55",
+     "role": "alight"
+    }
+   ],
+   "geometry": {
+    "status": "ok",
+    "coordinates": [
+     [
+      77.20377,
+      28.684754
+     ],
+     [
+      77.204643,
+      28.684931
+     ],
+     [
+      77.20488,
+      28.685099
+     ],
+     [
+      77.205925,
+      28.687084
+     ],
+     [
+      77.210632,
+      28.696686
+     ],
+     [
+      77.212109,
+      28.696133
+     ]
+    ],
+    "data_basis": "gtfs_shape",
+    "point_count_returned": 6,
+    "tolerance_m": 5.0,
+    "length_m": 1679.1
+   },
+   "departure": "2026-11-11T08:20:44",
+   "arrival": "2026-11-11T08:25:55",
+   "duration_s": 311
+  },
+  {
+   "type": "transfer",
+   "geometry": {
+    "status": "not_applicable",
+    "reason": "No pedestrian network is published; no walking path is drawn.",
+    "coordinates": []
+   },
+   "departure": "2026-11-11T08:25:55",
+   "arrival": "2026-11-11T08:28:52",
+   "duration_s": 177,
+   "kind": "walk",
+   "from_stop": {
+    "stop_id": "258",
+    "stop_name": "INS Hostel",
+    "stop_lat": 28.696197,
+    "stop_lon": 77.21214
+   },
+   "to_stop": {
+    "stop_id": "280",
+    "stop_name": "INS Hostel",
+    "stop_lat": 28.696149,
+    "stop_lon": 77.211705
+   },
+   "straight_line_m": 42.8,
+   "walking_distance_m": 56,
+   "walking_duration_s": 47,
+   "wait_duration_s": 130,
+   "slack_s": 10,
+   "distance_basis": "straight_line_estimate"
+  },
+  {
+   "type": "bus",
+   "route": {
+    "route_id": "2530",
+    "route_short_name": "971UP",
+    "route_long_name": "971UP",
+    "display_name": "971UP"
+   },
+   "trip_id": "2530_07_25",
+   "board": {
+    "stop_id": "280",
+    "stop_name": "INS Hostel",
+    "stop_lat": 28.696149,
+    "stop_lon": 77.211705
+   },
+   "alight": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "board_sequence": 35,
+   "alight_sequence": 38,
+   "intermediate_stop_count": 2,
+   "in_vehicle_s": 379,
+   "stops": [
+    {
+     "stop_id": "280",
+     "stop_name": "INS Hostel",
+     "stop_lat": 28.696149,
+     "stop_lon": 77.211705,
+     "stop_sequence": 35,
+     "arrival": "2026-11-11T08:28:52",
+     "departure": "2026-11-11T08:28:52",
+     "role": "board"
+    },
+    {
+     "stop_id": "568",
+     "stop_name": "GTB Nagar / GTB Nagar Metro Station",
+     "stop_lat": 28.69836833488188,
+     "stop_lon": 77.2057709389146,
+     "stop_sequence": 36,
+     "arrival": "2026-11-11T08:30:58",
+     "departure": "2026-11-11T08:30:58",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "282",
+     "stop_name": "New Police Lines",
+     "stop_lat": 28.699194,
+     "stop_lon": 77.203386,
+     "stop_sequence": 37,
+     "arrival": "2026-11-11T08:31:48",
+     "departure": "2026-11-11T08:31:48",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "216",
+     "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+     "stop_lat": 28.70274039274613,
+     "stop_lon": 77.19380453467598,
+     "stop_sequence": 38,
+     "arrival": "2026-11-11T08:35:11",
+     "departure": "2026-11-11T08:35:11",
+     "role": "alight"
+    }
+   ],
+   "geometry": {
+    "status": "ok",
+    "coordinates": [
+     [
+      77.211711,
+      28.696161
+     ],
+     [
+      77.20739,
+      28.697786
+     ],
+     [
+      77.202423,
+      28.699522
+     ],
+     [
+      77.193815,
+      28.702761
+     ]
+    ],
+    "data_basis": "gtfs_shape",
+    "point_count_returned": 4,
+    "tolerance_m": 5.0,
+    "length_m": 1893.6
+   },
+   "departure": "2026-11-11T08:28:52",
+   "arrival": "2026-11-11T08:35:11",
+   "duration_s": 379
+  }
+ ],
+ "labels": [],
+ "ranks": {},
+ "warnings": [
+  "Transfer involves walking about 56 m between two different stops (estimated from coordinates, not a surveyed route).",
+  "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+ ],
+ "valid": true,
+ "schedule_basis": "static_gtfs_schedule",
+ "realtime": false,
+ "geometry_status": "ok",
+ "checks": [
+  "each leg is ONE trip; boarding precedes alighting in that trip's own stop sequence",
+  "the trip's service runs on the service date",
+  "boarding/alighting allowed at both stops (pickup_type/drop_off_type)",
+  "no leg passes through its own boarding or alighting stop",
+  "transfer: different trips and routes, stops identical or within the walking limit by coordinates, connection time >= estimated walking + buffer, waiting within the cap"
+ ]
+}

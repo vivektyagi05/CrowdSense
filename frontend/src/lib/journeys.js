@@ -48,6 +48,7 @@ const SORT_DEFS = {
   fastest: { label: 'Fastest', cmp: (a, b) => a.durationMinutes - b.durationMinutes },
   arrival: { label: 'Earliest arrival', cmp: (a, b) => a.arrival.localeCompare(b.arrival) },
   transfers: { label: 'Fewest transfers', cmp: (a, b) => a.transfers - b.transfers },
+  walking: { label: 'Least walking', cmp: (a, b) => (a.walkingMeters ?? 0) - (b.walkingMeters ?? 0) },
   balanced: {
     label: 'Balanced',
     cmp: (a, b) => a.durationMinutes + a.transfers * TRANSFER_PENALTY_MIN - (b.durationMinutes + b.transfers * TRANSFER_PENALTY_MIN),
@@ -59,7 +60,7 @@ export const DEFAULT_SORT = 'earliest';
 export function availableSorts(journeys) {
   const transfersVary = new Set(journeys.map((j) => j.transfers)).size > 1;
   return Object.entries(SORT_DEFS)
-    .filter(([key]) => transfersVary || (key !== 'transfers' && key !== 'balanced'))
+    .filter(([key]) => transfersVary || (key !== 'transfers' && key !== 'balanced' && key !== 'walking'))
     .map(([value, def]) => ({ value, label: def.label }));
 }
 

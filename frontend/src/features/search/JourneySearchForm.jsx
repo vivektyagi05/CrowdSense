@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStop } from '../../hooks/useStop.js';
-import { availableSortOptions } from './sortOptions.js';
+import { ALL_SORTS } from '../../lib/plan.js';
 import { defaultDeparture, parseDeparture } from '../../lib/time.js';
 import Button from '../../ui/Button.jsx';
 import { DateTimeField, Select } from '../../ui/Field.jsx';
@@ -81,10 +81,10 @@ export default function JourneySearchForm({ initial = {}, onSubmit, onClear, sub
       </div>
       <div className="search-form__options">
         <DateTimeField label="Depart after" value={departure} onChange={(v) => { setDeparture(v); setErrors((er) => ({ ...er, departure: undefined })); }} onNow={() => setDeparture(defaultDeparture())} error={fieldError('departure')} />
-        <Select label="Sort results by" value={sort} onChange={(e) => setSort(e.target.value)} options={availableSortOptions()} hint="Applied to the journeys returned by the search." />
+        <Select label="Sort results by" value={sort} onChange={(e) => setSort(e.target.value)} options={ALL_SORTS} hint="Applied to the journeys the search returns." />
       </div>
-      <Notice tone="info" title="Direct buses only">
-        The routing engine currently finds single-bus journeys. Journeys with transfers are not available yet, so there is no transfer limit to set.
+      <Notice tone="info" title="Direct buses and one transfer">
+        The search covers direct buses and journeys with one transfer (at the same stop or a stop within a short walk), leaving within two hours of the time you choose. Times are from the static timetable, not live.
       </Notice>
       <div className="search-form__actions">
         <Button type="submit" size="lg"><Icon name="search" size={18} />{submitLabel}</Button>

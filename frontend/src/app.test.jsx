@@ -2,7 +2,9 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest';
 import { fixtures, installFetch, renderApp } from './test/harness.jsx';
 
-const RESULTS_URL = '/journeys?from=106&to=216&departure=2026-11-11T05:00';
+const RESULTS_URL = '/journeys?from=106&to=216&departure=2026-11-11T08:00';
+const N = fixtures.plan.journeys.length;          // 29 real journeys: 6 direct, 23 with one transfer
+const isPlan = (u) => u.pathname.endsWith('/journeys/plan');
 const heading = (name) => screen.findByRole('heading', { level: 1, name });
 
 describe('routing and navigation', () => {
@@ -86,12 +88,12 @@ describe('journey search', () => {
     fireEvent.change(screen.getByLabelText('Depart after: date'), { target: { value: '2026-11-11' } });
     fireEvent.change(screen.getByLabelText('Depart after: time'), { target: { value: '05:00' } });
     await user.click(screen.getByRole('button', { name: /Search journeys/ }));
-    expect(await screen.findByRole('heading', { level: 2, name: '30 journeys' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: `${N} journeys` })).toBeInTheDocument();
     const { pathname, search } = router.state.location;
     expect(pathname).toBe('/journeys');
     expect(Object.fromEntries(new URLSearchParams(search))).toEqual({ from: '106', to: '216', departure: '2026-11-11T05:00' });
-    const call = f.calls.find((u) => u.pathname.endsWith('/journeys'));
-    expect(Object.fromEntries(call.searchParams)).toMatchObject({ origin_stop_id: '106', destination_stop_id: '216', departure: '2026-11-11T05:00', limit: '30' });
+    const call = f.calls.find(isPlan);
+    expect(Object.fromEntries(call.searchParams)).toMatchObject({ origin_stop_id: '106', destination_stop_id: '216', departure: '2026-11-11T05:00', max_results: '30' });
     expect(await screen.findByRole('heading', { level: 1, name: /Banglow Road.*to.*Alpana Cinema/ })).toBeInTheDocument();
   });
 
@@ -103,7 +105,7 @@ describe('journey search', () => {
     await user.click(screen.getByRole('button', { name: /Search journeys/ }));
     expect(screen.getByText('Choose a starting stop from the suggestions.')).toBeInTheDocument();
     expect(screen.getByText('Choose a destination stop from the suggestions.')).toBeInTheDocument();
-    expect(f.calls.some((u) => u.pathname.endsWith('/journeys'))).toBe(false);
+    expect(f.calls.some(isPlan)).toBe(false);
   });
 
   it('validates the departure date and rejects identical stops', async () => {
@@ -151,136 +153,181 @@ describe('journey search', () => {
     expect(Math.abs(Date.parse(date) - Date.now())).toBeLessThan(2 * 86_400_000);
   });
 
-  it('only offers a transfer limit it can honour: it says transfers are not supported instead of showing a dead control', async () => {
+  it('states what the engine searches (direct and one transfer) and shows no control it cannot honour', async () => {
     installFetch();
     renderApp('/');
     await heading('Know the crowd before you board.');
-    expect(screen.getByText('Direct buses only')).toBeInTheDocument();
-    expect(screen.queryByLabelText(/transfer/i)).not.toBeInTheDocument();
+    expect(screen.getByText('Direct buses and one transfer')).toBeInTheDocument();
+    expect(screen.queryByLabelText(/transfer/i)).not.toBeInTheDocument();      // no dead "max transfers" control
+    expect(screen.queryByText('Direct buses only')).not.toBeInTheDocument();
   });
 });
 
 describe('journey results', () => {
-  const fixtureRoutes = fixtures.journeys.items.reduce((m, i) => m.set(i.route_name, (m.get(i.route_name) ?? 0) + 1), new Map());
+  const J = fixtures.plan.journeys;
+  const routeNames = (j) => j.legs.filter((l) => l.type === 'bus').map((l) => l.route.display_name);
+  const cards = () => screen.getAllByRole('article');
+  const resultsHeading = (name) => screen.findByRole('heading', { level: 2, name });
 
   it('restores the search from the URL: resolves stop names, queries the engine, renders real journeys', async () => {
     const f = installFetch();
     renderApp(RESULTS_URL);
-    expect(await screen.findByRole('heading', { level: 2, name: '30 journeys' })).toBeInTheDocument();
-    const first = screen.getAllByRole('article')[0];
-    expect(within(first).getByText('06:56')).toBeInTheDocument();
-    expect(within(first).getByText('07:06')).toBeInTheDocument();
-    expect(within(first).getByText('10 min')).toBeInTheDocument();
-    expect(within(first).getByText('Direct')).toBeInTheDocument();
-    expect(within(first).getByText('114UP')).toBeInTheDocument();
-    expect(within(first).getByText(/7 stops between/)).toBeInTheDocument();
-    expect(within(first).getByText('Historical crowd data unavailable.')).toBeInTheDocument();
-    expect(f.calls.filter((u) => u.pathname.endsWith('/journeys'))).toHaveLength(1);
-    expect(screen.getByText(/30 earliest departures at or after 05:00/)).toBeInTheDocument();
+    expect(await resultsHeading(`${N} journeys`)).toBeInTheDocument();
+    const direct = cards().find((c) => within(c).queryByText('Direct'));
+    expect(direct).toBeTruthy();
+    const dj = J.find((j) => j.metrics.transfers === 0);
+    expect(within(cards()[0]).getByText(dj.departure.slice(11, 16))).toBeInTheDocument();
+    expect(within(cards()[0]).getByText(routeNames(dj)[0])).toBeInTheDocument();
+    expect(within(cards()[0]).getByText('Historical crowd data unavailable.')).toBeInTheDocument();
+    expect(f.calls.filter(isPlan)).toHaveLength(1);
+    expect(screen.getByText(/leaving within 120 minutes after 08:00/)).toBeInTheDocument();
+    expect(screen.getByText(/compared 29 options \(6 direct, 23 with a transfer\)/)).toBeInTheDocument();
+  });
+
+  it('shows a transfer journey as a chain of buses with the walk between them, and never a crowd value', async () => {
+    installFetch();
+    renderApp(RESULTS_URL);
+    await resultsHeading(`${N} journeys`);
+    const walkJ = J.find((j) => j.metrics.walking_m > 0);
+    const card = cards().find((c) => within(c).queryByText(new RegExp(`Walk about ${walkJ.legs[1].walking_distance_m} m`)));
+    expect(card).toBeTruthy();
+    for (const name of routeNames(walkJ)) expect(within(card).getAllByText(name).length).toBeGreaterThan(0);
+    expect(within(card).getByText('1 transfer')).toBeInTheDocument();
+    expect(within(card).getByText(/m walking/)).toBeInTheDocument();
+    expect(within(card).getByText(/Transfer involves walking/)).toBeInTheDocument();
+    expect(screen.queryByText(/% full|crowded|busy|occupancy/i)).not.toBeInTheDocument();
+  });
+
+  it('labels only the backend-computed bests (fastest etc.), never a label the backend did not give', async () => {
+    installFetch();
+    renderApp(RESULTS_URL);
+    await resultsHeading(`${N} journeys`);
+    const fastest = J.find((j) => j.id === fixtures.plan.best.fastest);
+    const labelled = cards().filter((c) => within(c).queryByText('Fastest'));
+    expect(labelled).toHaveLength(1);
+    expect(within(labelled[0]).getByText(fastest.departure.slice(11, 16))).toBeInTheDocument();
+    expect(J.filter((j) => j.labels.includes('fastest'))).toHaveLength(1);
+  });
+
+  it('sorts by the backend rankings, not by a client-side guess', async () => {
+    installFetch();
+    const { user } = renderApp(RESULTS_URL);
+    await resultsHeading(`${N} journeys`);
+    await user.selectOptions(screen.getByLabelText('Sort by'), 'fastest');
+    const order = [...J].sort((a, b) => a.ranks.fastest - b.ranks.fastest || a.departure.localeCompare(b.departure));
+    expect(within(cards()[0]).getByText(order[0].departure.slice(11, 16))).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText('Sort by'), 'transfers');
+    expect(within(cards()[0]).getByText('Direct')).toBeInTheDocument();
+    expect(cards().at(-1)).toHaveTextContent('1 transfer');
+    expect(screen.getAllByRole('option', { name: 'Least walking' }).length).toBeGreaterThan(0);
   });
 
   it('filters by route over the returned candidate set and keeps the count honest', async () => {
     installFetch();
     const { user } = renderApp(RESULTS_URL);
-    await screen.findByRole('heading', { level: 2, name: '30 journeys' });
-    await user.selectOptions(screen.getByLabelText('Bus route'), '134UP'.length ? fixtures.journeys.items.find((i) => i.route_name === '134UP').route_id : '');
-    const n = fixtureRoutes.get('134UP');
-    expect(await screen.findByRole('heading', { level: 2, name: `${n} of 30 journeys` })).toBeInTheDocument();
-    expect(screen.getAllByRole('article')).toHaveLength(n);
-    for (const card of screen.getAllByRole('article')) expect(within(card).getByText('134UP')).toBeInTheDocument();
+    await resultsHeading(`${N} journeys`);
+    const target = routeNames(J.find((j) => j.metrics.transfers === 0))[0];
+    const routeId = J.flatMap((j) => j.legs).find((l) => l.type === 'bus' && l.route.display_name === target).route.route_id;
+    await user.selectOptions(screen.getByLabelText('Bus route'), routeId);
+    const n = J.filter((j) => j.legs.some((l) => l.type === 'bus' && l.route.route_id === routeId)).length;
+    expect(await resultsHeading(`${n} of ${N} journeys`)).toBeInTheDocument();
+    expect(cards()).toHaveLength(n);
+    for (const card of cards()) expect(within(card).getAllByText(target).length).toBeGreaterThan(0);
     await user.click(screen.getByRole('button', { name: 'Clear filters' }));
-    expect(await screen.findByRole('heading', { level: 2, name: '30 journeys' })).toBeInTheDocument();
+    expect(await resultsHeading(`${N} journeys`)).toBeInTheDocument();
   });
 
   it('filters by departure window and explains when filters hide everything', async () => {
     installFetch();
     const { user } = renderApp(RESULTS_URL);
-    await screen.findByRole('heading', { level: 2, name: '30 journeys' });
+    await resultsHeading(`${N} journeys`);
     fireEvent.change(screen.getByLabelText('Departs no earlier than'), { target: { value: '23:00' } });
     expect(await screen.findByText('No journeys match these filters')).toBeInTheDocument();
     await user.click(screen.getAllByRole('button', { name: 'Clear filters' }).at(-1));
-    expect(await screen.findByRole('heading', { level: 2, name: '30 journeys' })).toBeInTheDocument();
+    expect(await resultsHeading(`${N} journeys`)).toBeInTheDocument();
   });
 
   it('keeps filters in the URL so they survive refresh and sharing', async () => {
     installFetch();
-    const { router } = renderApp(`${RESULTS_URL}&departFrom=12:00`);
-    const shown = await screen.findByRole('heading', { level: 2, name: /of 30 journeys/ });
-    const expected = fixtures.journeys.items.filter((i) => i.departure.slice(11, 16) >= '12:00').length;
-    expect(shown).toHaveTextContent(`${expected} of 30 journeys`);
-    expect(screen.getByLabelText('Departs no earlier than')).toHaveValue('12:00');
-    expect(router.state.location.search).toContain('departFrom=12');
+    const { router } = renderApp(`${RESULTS_URL}&departFrom=08:30`);
+    const shown = await screen.findByRole('heading', { level: 2, name: new RegExp(`of ${N} journeys`) });
+    const expected = J.filter((j) => j.departure.slice(11, 16) >= '08:30').length;
+    expect(shown).toHaveTextContent(`${expected} of ${N} journeys`);
+    expect(screen.getByLabelText('Departs no earlier than')).toHaveValue('08:30');
+    expect(router.state.location.search).toContain('departFrom=08');
   });
 
-  it('re-orders journeys when the sort changes (synthetic response with differing durations)', async () => {
-    // Real timetable data has identical durations per stop pair, so ordering is exercised with a modified copy.
-    const plus = (iso, min) => new Date(Date.parse(`${iso}Z`) + min * 60_000).toISOString().slice(0, 19);
-    const items = fixtures.journeys.items.slice(0, 3).map((it, i) => {
-      const minutes = [30, 10, 20][i];
-      return { ...it, trip_id: `t${i}`, scheduled_duration_minutes: minutes, arrival: plus(it.departure, minutes) };
-    });
-    installFetch((u) => (u.pathname.endsWith('/journeys') ? { status: 200, body: { items, mode: 'direct_only' } } : undefined));
-    const { user } = renderApp(RESULTS_URL);
-    await screen.findByRole('heading', { level: 2, name: '3 journeys' });
-    const durations = () => screen.getAllByRole('article').map((a) => within(a).getByText(/^\d+ min$/).textContent);
-    expect(durations()).toEqual(['30 min', '10 min', '20 min']); // earliest departure
-    await user.selectOptions(screen.getByLabelText('Sort by'), 'fastest');
-    expect(durations()).toEqual(['10 min', '20 min', '30 min']);
-    expect(screen.queryByRole('option', { name: 'Fewest transfers' })).not.toBeInTheDocument();
-  });
-
-  it('compares up to three journeys side by side', async () => {
+  it('compares up to three journeys side by side, including walking and waiting', async () => {
     installFetch();
     const { user } = renderApp(RESULTS_URL);
-    await screen.findByRole('heading', { level: 2, name: '30 journeys' });
+    await resultsHeading(`${N} journeys`);
     const compareButton = screen.getByRole('button', { name: /^Compare/ });
     expect(compareButton).toBeDisabled();
     const boxes = screen.getAllByRole('checkbox', { name: 'Compare' });
-    await user.click(boxes[0]);
-    await user.click(boxes[1]);
-    await user.click(boxes[2]);
+    await user.click(boxes[0]); await user.click(boxes[1]); await user.click(boxes[2]);
     expect(boxes[3]).toBeDisabled(); // limit of three
     await user.click(screen.getByRole('button', { name: 'Compare (3)' }));
     const dialog = screen.getByRole('dialog', { hidden: true });
     expect(within(dialog).getByRole('table')).toBeInTheDocument();
+    expect(within(dialog).getByText('Walking')).toBeInTheDocument();
     expect(within(dialog).getAllByText('Data unavailable')).toHaveLength(3);
     expect(within(dialog).getByText(/Crowd comparison is not possible/)).toBeInTheDocument();
   });
 
-  it('explains a no-result search honestly and offers a whole-day search that queries from midnight', async () => {
+  it('explains a no-result search honestly using the backend message, and can look two hours later', async () => {
     const f = installFetch();
     const { user, router } = renderApp('/journeys?from=271&to=1046&departure=2026-11-11T08:00');
-    expect(await screen.findByText('No direct bus found')).toBeInTheDocument();
-    expect(screen.getByText(/does not rule out|not ruled out/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Search the whole day' }));
-    await waitFor(() => expect(f.calls.some((u) => u.pathname.endsWith('/journeys') && u.searchParams.get('departure') === '2026-11-11T00:00')).toBe(true));
-    expect(router.state.location.search).toContain('2026-11-11T00%3A00');
+    expect(await screen.findByText('No journey found')).toBeInTheDocument();
+    expect(screen.getByText(/there is no direct bus or one-transfer connection/)).toBeInTheDocument();
+    expect(screen.getByText(/a longer connection is not ruled out/i)).toBeInTheDocument();
+    await user.click(screen.getAllByRole('button', { name: /Look 2 hours later/ })[0]);
+    await waitFor(() => expect(f.calls.some((u) => isPlan(u) && u.searchParams.get('departure') === '2026-11-11T10:00')).toBe(true));
+    expect(router.state.location.search).toContain('2026-11-11T10%3A00');
   });
 
-  it('says when there is no service at all on the date, using the routing message', async () => {
-    installFetch((u) => (u.pathname.endsWith('/journeys') ? { status: 200, body: { items: [], message: 'No active GTFS service for this date.' } } : undefined));
-    renderApp(RESULTS_URL);
+  it('says when there is no service at all on the date, using the routing status', async () => {
+    installFetch();
+    renderApp('/journeys?from=106&to=216&departure=2041-03-01T08:00');
     expect(await screen.findByText('No bus service on this date')).toBeInTheDocument();
   });
 
   it('shows an API failure with Retry that re-runs the search', async () => {
     let calls = 0;
     installFetch((u) => {
-      if (!u.pathname.endsWith('/journeys')) return undefined;
+      if (!isPlan(u)) return undefined;
       calls += 1;
-      return calls <= 2 ? { status: 400, body: { error: { code: 'invalid_departure', message: 'Use ISO local datetime.' } } } : undefined;
+      return calls <= 1 ? { status: 400, body: { error: { code: 'invalid_departure', message: 'Use ISO local datetime.' } } } : undefined;
     });
     const { user } = renderApp(RESULTS_URL);
     expect(await screen.findByText('Use ISO local datetime.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Retry' }));
-    await screen.findByRole('heading', { level: 2, name: '30 journeys' }).catch(() => {});
+    expect(await resultsHeading(`${N} journeys`)).toBeInTheDocument();
+  });
+
+  it('shows a network failure rather than an empty result', async () => {
+    installFetch((u) => (isPlan(u) ? 'network' : undefined));
+    renderApp(RESULTS_URL);
+    expect(await screen.findByText('Journey search failed')).toBeInTheDocument();
+    expect(screen.queryByText('No journey found')).not.toBeInTheDocument();
+  });
+
+  it('reports an unknown stop from the engine (404) instead of an empty result', async () => {
+    installFetch((u) => (isPlan(u) ? { status: 404, body: { error: { code: 'stop_not_found', message: "Unknown origin_stop_id: 'X'." } } } : undefined));
+    renderApp(RESULTS_URL);
+    expect(await screen.findByText('One of these stops was not found')).toBeInTheDocument();
+  });
+
+  it('warns when the backend hit a safety limit, so the list is not presented as complete', async () => {
+    installFetch((u) => (isPlan(u) ? { status: 200, body: { ...fixtures.plan, meta: { ...fixtures.plan.meta, truncated: true } } } : undefined));
+    renderApp(RESULTS_URL);
+    expect(await screen.findByText('Search limit reached')).toBeInTheDocument();
   });
 
   it('does not search with an invalid departure in the link and says so, without substituting another time', async () => {
     const f = installFetch();
     renderApp('/journeys?from=106&to=216&departure=2026-02-30T08:00');
     expect(await screen.findByText(/departure in this link is not valid/i)).toBeInTheDocument();
-    expect(f.calls.some((u) => u.pathname.endsWith('/journeys'))).toBe(false);
+    expect(f.calls.some(isPlan)).toBe(false);
   });
 
   it('reports a stop id from the link that does not exist', async () => {
@@ -297,26 +344,62 @@ describe('journey results', () => {
 });
 
 describe('journey details', () => {
-  it('opens from a result card and shows the full leg: route, trip, stops, times, intermediate stops, crowd status', async () => {
-    installFetch();
+  it('opens a direct journey from its card: ordered stops, times, route, crowd status, no transfer block', async () => {
+    const f = installFetch();
     const { user, router } = renderApp(RESULTS_URL);
-    await screen.findByRole('heading', { level: 2, name: '30 journeys' });
-    await user.click(within(screen.getAllByRole('article')[0]).getByRole('link', { name: 'View journey' }));
-    expect(await screen.findByText('Trip 72_06_40')).toBeInTheDocument(); // only on the details page (the results page has the same h1)
-    expect(router.state.location.pathname).toBe('/journeys/72_06_40');
+    await screen.findByRole('heading', { level: 2, name: `${N} journeys` });
+    const d = fixtures.planDetailDirect;
+    const card = screen.getAllByRole('article').find((c) => within(c).queryByRole('link', { name: 'View journey' })?.getAttribute('href') === `/journeys/${encodeURIComponent(d.id)}`);
+    await user.click(within(card).getByRole('link', { name: 'View journey' }));
+    expect(await screen.findByText('Your journey')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(`/journeys/${d.id}`);
+    expect(f.calls.some((u) => u.pathname.endsWith(`/journeys/plan/${d.id}`))).toBe(true);
     const timeline = screen.getByRole('list', { name: 'Journey timeline' });
-    expect(within(timeline).getByText('Board bus 114UP')).toBeInTheDocument();
-    expect(within(timeline).getByText('06:56')).toBeInTheDocument();
-    expect(within(timeline).getByText('07:06')).toBeInTheDocument();
-    expect(within(timeline).getByText(/7 stops between/)).toBeInTheDocument();
-    expect(within(timeline).getByText('7 intermediate stops')).toBeInTheDocument();
+    expect(within(timeline).getByText(`Bus ${d.legs[0].route.display_name}`)).toBeInTheDocument();
     expect(within(timeline).getByText('Origin · board')).toBeInTheDocument();
-    expect(within(timeline).getByText('Alight · destination')).toBeInTheDocument();
+    expect(within(timeline).getByText('Alight')).toBeInTheDocument();
+    expect(within(timeline).getByText(`${d.legs[0].intermediate_stop_count} intermediate stops`)).toBeInTheDocument();
+    expect(within(timeline).queryByText(/Walk to the next stop|Change buses/)).not.toBeInTheDocument();
     expect(screen.getByText('Historical crowd data unavailable.')).toBeInTheDocument();
-    expect(screen.getByText(/no vehicle positions or arrival predictions/i)).toBeInTheDocument();
+    expect(screen.getByText(/No vehicle positions or arrival predictions/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Back to results/ }));
-    expect(await screen.findByRole('heading', { level: 2, name: '30 journeys' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: `${N} journeys` })).toBeInTheDocument();
     expect(router.state.location.search).toContain('from=106');
+  });
+
+  it('shows a walking transfer as its own block, distinct from the bus legs, with honest wording', async () => {
+    installFetch();
+    const d = fixtures.planDetailWalk;
+    renderApp(`/journeys/${encodeURIComponent(d.id)}`);
+    expect(await screen.findByText('Walk to the next stop')).toBeInTheDocument();
+    const timeline = screen.getByRole('list', { name: 'Journey timeline' });
+    const bus = d.legs.filter((l) => l.type === 'bus');
+    expect(within(timeline).getByText(`Bus ${bus[0].route.display_name}`)).toBeInTheDocument();
+    expect(within(timeline).getByText(`Bus ${bus[1].route.display_name}`)).toBeInTheDocument();
+    expect(within(timeline).getByText(`${d.legs[1].walking_distance_m} m`)).toBeInTheDocument();
+    expect(within(timeline).getByText(`(stop ${d.legs[1].from_stop.stop_id})`)).toBeInTheDocument();      // ids disambiguate same-name stops
+    expect(within(timeline).getByText(`(stop ${d.legs[1].to_stop.stop_id})`)).toBeInTheDocument();
+    if (d.legs[1].from_stop.stop_name === d.legs[1].to_stop.stop_name) expect(within(timeline).getByText(/two different stops that share a name/)).toBeInTheDocument();
+    expect(within(timeline).getByText(/real footpath is not in the timetable data, so no walking route is drawn/)).toBeInTheDocument();
+    expect(screen.getByText('Worth knowing')).toBeInTheDocument();
+    expect(within(timeline).getAllByText(/Board|Origin · board/).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('shows a same-stop transfer with its scheduled wait', async () => {
+    installFetch();
+    const d = fixtures.planDetailTransfer;
+    renderApp(`/journeys/${encodeURIComponent(d.id)}`);
+    expect(await screen.findByText('Change buses at this stop')).toBeInTheDocument();
+    expect(screen.getByText(/Scheduled wait/)).toBeInTheDocument();
+  });
+
+  it('reports an unknown or no-longer-valid journey instead of rendering something', async () => {
+    installFetch();
+    renderApp('/journeys/j1.bm9wZQ');
+    expect(await screen.findByText('Journey not found')).toBeInTheDocument();
+    installFetch((u) => (u.pathname.includes('/journeys/plan/') ? { status: 422, body: { error: { code: 'journey_invalid', message: 'The transfer in this journey is not feasible (insufficient_transfer_time).' } } } : undefined));
+    renderApp('/journeys/j1.eA');
+    expect(await screen.findByText('This journey is no longer valid')).toBeInTheDocument();
   });
 
   it('works from a direct URL (refresh) and links its stops and route to their pages', async () => {

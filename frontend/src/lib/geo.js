@@ -147,3 +147,66 @@ export function relativeToCentre(group, member) {
   if (d < 5) return '';
   return `${formatDistance(d)} ${compassWord(compassOf(bearingDeg(group.centroid_lat, group.centroid_lon, member.stop_lat, member.stop_lon)))} of the place centre`;
 }
+
+// --- Phase 5: a planned journey on the map ---------------------------------------------------------------------------
+
+/** One colour per bus leg (index order). Chosen for contrast against each other and a light basemap; never the only cue (legs are also labelled). */
+export const LEG_COLORS = ['#1f4e8c', '#c2410c', '#6d28d9'];
+export const legColor = (i) => LEG_COLORS[i % LEG_COLORS.length];
+
+/**
+ * Everything the map draws for a backend journey DETAIL (`GET /journeys/plan/{id}`), and nothing else:
+ *  - one line per bus leg, ONLY from the leg's real GTFS shape (`geometry.status === 'ok'`); a leg without one draws no line;
+ *  - the leg's own ordered stops, with roles board / alight / transfer (a stop where one leg ends or the next begins) / stop;
+ *  - NO line for a walking transfer: no pedestrian network is published, so any drawn path would be invented.
+ * `selectedLeg` (bus-leg index or null) only marks which line is emphasised and what the view fits to.
+ */
+import { CROWD_NO_DATA_COLOR, describeSegment } from './crowd.js';
+
+const CROWD_BASE_COLOR = CROWD_NO_DATA_COLOR;
+
+/** One line per segment WITH crowd data, from that segment's own backend geometry. Segments without data get no feature,
+ *  so they stay the neutral base colour: a missing value is never given a level colour. */
+function crowdFeatures(leg, legIndex, selectedLeg) {
+  return (leg.crowd?.segments ?? []).filter((s) => s.kind !== 'unavailable' && s.geometry?.status === 'ok').map((s) => {
+    const d = describeSegment(s);
+    return lineFeature(s.geometry.coordinates, { legIndex, color: d.color, level: s.category ?? 'counts', fromSeq: s.from_sequence, dimmed: selectedLeg != null && selectedLeg !== legIndex });
+  });
+}
+
+export function journeyMapData(journey, selectedLeg = null, { crowd = false } = {}) {
+  const buses = (journey?.legs ?? []).filter((l) => l.type === 'bus');
+  const lineFeatures = [];
+  const crowdLines = [];
+  const missing = [];
+  const transferIds = new Set();
+  buses.forEach((leg, i) => {
+    if (i > 0) transferIds.add(leg.board.stop_id);
+    if (i < buses.length - 1) transferIds.add(leg.alight.stop_id);
+    const g = leg.geometry;
+    const segFeatures = crowd && g?.status === 'ok' ? crowdFeatures(leg, i, selectedLeg) : [];
+    crowdLines.push(...segFeatures);
+    const f = g?.status === 'ok' ? lineFeature(g.coordinates, { legIndex: i, color: segFeatures.length ? CROWD_BASE_COLOR : legColor(i), selected: selectedLeg === i, dimmed: selectedLeg != null && selectedLeg !== i }) : null;
+    if (f) lineFeatures.push(f);
+    else missing.push({ legIndex: i, routeName: leg.route.display_name, status: g?.status ?? 'not_requested' });
+  });
+  const stops = [];
+  buses.forEach((leg, i) => {
+    (leg.stops ?? []).forEach((s) => {
+      const role = s.role === 'board' ? 'board' : s.role === 'alight' ? 'alight' : 'stop';
+      stops.push({ id: s.stop_id, name: s.stop_name, lat: s.stop_lat, lon: s.stop_lon, sequence: s.stop_sequence, legIndex: i, role: transferIds.has(s.stop_id) && role !== 'stop' ? 'transfer' : role });
+    });
+  });
+  const features = {
+    type: 'FeatureCollection',
+    features: stops.filter((s) => isFiniteCoord(s.lat, s.lon)).map((s, k) => pointFeature(k, s.lon, s.lat, { stopId: s.id, name: s.name, sequence: s.sequence, role: s.role, legIndex: s.legIndex, dimmed: selectedLeg != null && selectedLeg !== s.legIndex })),
+  };
+  const focus = selectedLeg == null ? null : { lines: lineFeatures.filter((f) => f.properties.legIndex === selectedLeg), stops: stops.filter((s) => s.legIndex === selectedLeg) };
+  const boundsSource = focus ?? { lines: lineFeatures, stops };
+  const bounds = boundsOf([...boundsSource.lines.flatMap((f) => f.geometry.coordinates), ...boundsSource.stops.filter((s) => isFiniteCoord(s.lat, s.lon)).map((s) => [s.lon, s.lat])]);
+  const status = missing.length === 0 ? 'ok' : lineFeatures.length === 0 ? 'no_shape' : 'partial';
+  return {
+    status, line: null, lines: { type: 'FeatureCollection', features: lineFeatures }, crowdLines: { type: 'FeatureCollection', features: crowdLines }, stops: features, bounds, missing,
+    message: missing.length ? `Route path not available for ${missing.map((m) => `route ${m.routeName}`).join(' and ')}. Its stops are still shown and correct; no line is drawn in its place.` : null,
+  };
+}

@@ -1,0 +1,54 @@
+{
+ "status": "no_journeys",
+ "message": "No scheduled journey was found: there is no direct bus or one-transfer connection between these stops leaving within 120 minutes of the requested time.",
+ "query": {
+  "origin_stop_id": "271",
+  "destination_stop_id": "1046",
+  "departure": "2026-11-11T08:00:00",
+  "mode": "depart_at",
+  "max_transfers": 1,
+  "max_results": 30,
+  "window_minutes": 120,
+  "service_dates_checked": [
+   "2026-11-10",
+   "2026-11-11"
+  ]
+ },
+ "origin": {
+  "stop_id": "271",
+  "stop_name": "GGS University ISBT Kashmere Gate",
+  "stop_lat": 28.66528072332212,
+  "stop_lon": 77.23019465804101
+ },
+ "destination": {
+  "stop_id": "1046",
+  "stop_name": "GGS Indraprastha University Kashmere Gate",
+  "stop_lat": 28.664924,
+  "stop_lon": 77.234467
+ },
+ "journeys": [],
+ "rankings": {
+  "fastest": [],
+  "earliest_arrival": [],
+  "fewest_transfers": [],
+  "least_walking": [],
+  "balanced": []
+ },
+ "best": {},
+ "meta": {
+  "compared_count": 0,
+  "returned_count": 0,
+  "direct_count": 0,
+  "transfer_count": 0,
+  "truncated": false,
+  "schedule_basis": "static_gtfs_schedule",
+  "realtime": false,
+  "crowd": "NOT_AVAILABLE",
+  "elapsed_ms": 0
+ },
+ "notices": [
+  "Times are from the static GTFS timetable. They are scheduled times, not live arrivals or predictions.",
+  "Walking between transfer stops is estimated from stop coordinates (no footpath network is published).",
+  "Crowd levels are not available: no passenger-load data is connected."
+ ]
+}

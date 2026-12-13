@@ -144,3 +144,33 @@
 .tl-stop--active { background: var(--emerald-50); border-radius: var(--radius-sm); outline: 2px solid var(--accent); outline-offset: 1px; }
 .stop-callout { margin: var(--space-3) 0 0; padding: var(--space-3); border: 1px solid var(--ink-500); border-radius: var(--radius-md); background: var(--surface); display: flex; justify-content: space-between; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
 .stop-callout__name { margin: 0; font-weight: 600; }
+
+/* ---------- Phase 5: planned journeys ---------- */
+.journey-card__labels { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-2); }
+.journey-chain { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; gap: var(--space-2); }
+.journey-chain__item { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: baseline; }
+.journey-chain__transfer { flex-basis: 100%; display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--forest-700); padding: var(--space-1) var(--space-3); background: var(--emerald-50); border-left: 3px dashed var(--emerald-500); border-radius: var(--radius-sm); }
+.journey-card__warn { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--amber-700); }
+.journey-card__warn .icon { flex: none; margin-top: 2px; }
+.itinerary { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.leg { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
+.leg--bus { --line: var(--leg-color, var(--forest-800)); border-left: 6px solid var(--leg-color, var(--forest-800)); }
+.leg--selected { box-shadow: 0 0 0 2px var(--leg-color, var(--accent)); }
+.leg__head { display: flex; width: 100%; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: var(--forest-50); border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; min-height: var(--touch-target); }
+.leg__head:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.leg__swatch { width: 12px; height: 12px; border-radius: 50%; background: var(--leg-color); flex: none; }
+.leg__title { display: grid; flex: 1; min-width: 0; }
+.leg__hint { font-size: var(--text-xs); color: var(--forest-700); font-weight: 600; white-space: nowrap; }
+.leg__stops { padding: var(--space-2) var(--space-4) var(--space-3); }
+.leg__geo { margin: 0; padding: 0 var(--space-4) var(--space-3); font-size: var(--text-sm); }
+.leg--transfer { padding: var(--space-3) var(--space-4); border-style: dashed; border-color: var(--emerald-500); background: var(--emerald-50); display: grid; gap: var(--space-2); }
+.leg--transfer p { margin: 0; }
+.leg__transfer-title { display: flex; align-items: center; gap: var(--space-2); }
+.plain-list { margin: 0; padding-left: var(--space-4); }
+.map-legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-2) 0 0; padding: 0; font-size: var(--text-sm); }
+.map-legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.map-legend__swatch { width: 22px; height: 6px; border-radius: 3px; }
+.map-legend__dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #6b7280; }
+.map-legend__dot--transfer { background: #a21caf; }
+@media (max-width: 400px) { .leg__hint { display: none; } .leg__head { padding: var(--space-3); } .leg__stops { padding-inline: var(--space-3); } }
+.leg__route-link { margin: var(--space-2) 0 0; font-size: var(--text-sm); }

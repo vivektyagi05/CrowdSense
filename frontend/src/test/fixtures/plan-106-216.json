@@ -1,0 +1,3635 @@
+{
+ "status": "ok",
+ "query": {
+  "origin_stop_id": "106",
+  "destination_stop_id": "216",
+  "departure": "2026-11-11T08:00:00",
+  "mode": "depart_at",
+  "max_transfers": 1,
+  "max_results": 30,
+  "window_minutes": 120,
+  "service_dates_checked": [
+   "2026-11-10",
+   "2026-11-11"
+  ]
+ },
+ "origin": {
+  "stop_id": "106",
+  "stop_name": "Banglow Road / Police Station Roop Nagar",
+  "stop_lat": 28.684767,
+  "stop_lon": 77.203767
+ },
+ "destination": {
+  "stop_id": "216",
+  "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+  "stop_lat": 28.70274039274613,
+  "stop_lon": 77.19380453467598
+ },
+ "journeys": [
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDdfNTAiLDEwLDE4XV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:05:45",
+   "arrival": "2026-11-11T08:16:02",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 617,
+    "in_vehicle_s": 617,
+    "waiting_s": 0,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 0,
+    "route_count": 1,
+    "leg_count": 1,
+    "wait_before_departure_s": 345
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1582",
+      "route_short_name": "134UP",
+      "route_long_name": "134UP",
+      "display_name": "134UP"
+     },
+     "trip_id": "1582_07_50",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 10,
+     "alight_sequence": 18,
+     "intermediate_stop_count": 7,
+     "in_vehicle_s": 617,
+     "departure": "2026-11-11T08:05:45",
+     "arrival": "2026-11-11T08:16:02",
+     "duration_s": 617
+    }
+   ],
+   "labels": [
+    "earliest_arrival"
+   ],
+   "ranks": {
+    "fastest": 5,
+    "earliest_arrival": 1,
+    "fewest_transfers": 5,
+    "least_walking": 5,
+    "balanced": 5
+   },
+   "warnings": [],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMTAiLDgsMTRdLFsiMjUzMF8wN18yNSIsMzUsMzhdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:20:44",
+   "arrival": "2026-11-11T08:35:11",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 867,
+    "in_vehicle_s": 690,
+    "waiting_s": 130,
+    "walking_m": 56,
+    "walking_s": 47,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 1244
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "3236",
+      "route_short_name": "D-002(-)DOWN",
+      "route_long_name": "D-002(-)DOWN",
+      "display_name": "D-002(-)DOWN"
+     },
+     "trip_id": "3236_08_10",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "board_sequence": 8,
+     "alight_sequence": 14,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 311,
+     "departure": "2026-11-11T08:20:44",
+     "arrival": "2026-11-11T08:25:55",
+     "duration_s": 311
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T08:25:55",
+     "arrival": "2026-11-11T08:28:52",
+     "duration_s": 177,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "to_stop": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "straight_line_m": 42.8,
+     "walking_distance_m": 56,
+     "walking_duration_s": 47,
+     "wait_duration_s": 130,
+     "slack_s": 10,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2530",
+      "route_short_name": "971UP",
+      "route_long_name": "971UP",
+      "display_name": "971UP"
+     },
+     "trip_id": "2530_07_25",
+     "board": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 35,
+     "alight_sequence": 38,
+     "intermediate_stop_count": 2,
+     "in_vehicle_s": 379,
+     "departure": "2026-11-11T08:28:52",
+     "arrival": "2026-11-11T08:35:11",
+     "duration_s": 379
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 15,
+    "earliest_arrival": 2,
+    "fewest_transfers": 15,
+    "least_walking": 24,
+    "balanced": 16
+   },
+   "warnings": [
+    "Transfer involves walking about 56 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjVfMDdfMjAiLDQwLDQxXSxbIjE1MjJfMDdfNTUiLDIxLDMwXV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:21:34",
+   "arrival": "2026-11-11T08:37:45",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 971,
+    "in_vehicle_s": 767,
+    "waiting_s": 192,
+    "walking_m": 15,
+    "walking_s": 12,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 1294
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "5",
+      "route_short_name": "102DOWN",
+      "route_long_name": "102DOWN",
+      "display_name": "102DOWN"
+     },
+     "trip_id": "5_07_20",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "107",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.68680247086885,
+      "stop_lon": 77.20657711111319
+     },
+     "board_sequence": 40,
+     "alight_sequence": 41,
+     "intermediate_stop_count": 0,
+     "in_vehicle_s": 71,
+     "departure": "2026-11-11T08:21:34",
+     "arrival": "2026-11-11T08:22:45",
+     "duration_s": 71
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T08:22:45",
+     "arrival": "2026-11-11T08:26:09",
+     "duration_s": 204,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "107",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.68680247086885,
+      "stop_lon": 77.20657711111319
+     },
+     "to_stop": {
+      "stop_id": "209",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.686728,
+      "stop_lon": 77.206656
+     },
+     "straight_line_m": 11.3,
+     "walking_distance_m": 15,
+     "walking_duration_s": 12,
+     "wait_duration_s": 192,
+     "slack_s": 72,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1522",
+      "route_short_name": "109UP",
+      "route_long_name": "109UP",
+      "display_name": "109UP"
+     },
+     "trip_id": "1522_07_55",
+     "board": {
+      "stop_id": "209",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.686728,
+      "stop_lon": 77.206656
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 21,
+     "alight_sequence": 30,
+     "intermediate_stop_count": 8,
+     "in_vehicle_s": 696,
+     "departure": "2026-11-11T08:26:09",
+     "arrival": "2026-11-11T08:37:45",
+     "duration_s": 696
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 22,
+    "earliest_arrival": 3,
+    "fewest_transfers": 22,
+    "least_walking": 15,
+    "balanced": 22
+   },
+   "warnings": [
+    "Transfer involves walking about 15 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 1 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzEyIiw4LDE2XV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:28:26",
+   "arrival": "2026-11-11T08:38:42",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 616,
+    "in_vehicle_s": 616,
+    "waiting_s": 0,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 0,
+    "route_count": 1,
+    "leg_count": 1,
+    "wait_before_departure_s": 1706
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "72",
+      "route_short_name": "114UP",
+      "route_long_name": "114UP",
+      "display_name": "114UP"
+     },
+     "trip_id": "72_08_12",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 8,
+     "alight_sequence": 16,
+     "intermediate_stop_count": 7,
+     "in_vehicle_s": 616,
+     "departure": "2026-11-11T08:28:26",
+     "arrival": "2026-11-11T08:38:42",
+     "duration_s": 616
+    }
+   ],
+   "labels": [
+    "fastest",
+    "fewest_transfers",
+    "least_walking",
+    "balanced"
+   ],
+   "ranks": {
+    "fastest": 1,
+    "earliest_arrival": 4,
+    "fewest_transfers": 1,
+    "least_walking": 1,
+    "balanced": 1
+   },
+   "warnings": [],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMjAiLDgsMTRdLFsiMjUzMF8wN18zNSIsMzUsMzhdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:30:44",
+   "arrival": "2026-11-11T08:45:11",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 867,
+    "in_vehicle_s": 690,
+    "waiting_s": 130,
+    "walking_m": 56,
+    "walking_s": 47,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 1844
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "3236",
+      "route_short_name": "D-002(-)DOWN",
+      "route_long_name": "D-002(-)DOWN",
+      "display_name": "D-002(-)DOWN"
+     },
+     "trip_id": "3236_08_20",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "board_sequence": 8,
+     "alight_sequence": 14,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 311,
+     "departure": "2026-11-11T08:30:44",
+     "arrival": "2026-11-11T08:35:55",
+     "duration_s": 311
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T08:35:55",
+     "arrival": "2026-11-11T08:38:52",
+     "duration_s": 177,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "to_stop": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "straight_line_m": 42.8,
+     "walking_distance_m": 56,
+     "walking_duration_s": 47,
+     "wait_duration_s": 130,
+     "slack_s": 10,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2530",
+      "route_short_name": "971UP",
+      "route_long_name": "971UP",
+      "display_name": "971UP"
+     },
+     "trip_id": "2530_07_35",
+     "board": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 35,
+     "alight_sequence": 38,
+     "intermediate_stop_count": 2,
+     "in_vehicle_s": 379,
+     "departure": "2026-11-11T08:38:52",
+     "arrival": "2026-11-11T08:45:11",
+     "duration_s": 379
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 16,
+    "earliest_arrival": 5,
+    "fewest_transfers": 16,
+    "least_walking": 25,
+    "balanced": 17
+   },
+   "warnings": [
+    "Transfer involves walking about 56 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMjUiLDgsMTBdLFsiMTUwNF8wOF8wNSIsMjcsMzNdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:35:44",
+   "arrival": "2026-11-11T08:49:56",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 852,
+    "in_vehicle_s": 608,
+    "waiting_s": 244,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 2144
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2999",
+      "route_short_name": "D-0002(-)DOWN",
+      "route_long_name": "D-0002(-)DOWN",
+      "display_name": "D-0002(-)DOWN"
+     },
+     "trip_id": "2999_08_25",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "board_sequence": 8,
+     "alight_sequence": 10,
+     "intermediate_stop_count": 1,
+     "in_vehicle_s": 92,
+     "departure": "2026-11-11T08:35:44",
+     "arrival": "2026-11-11T08:37:16",
+     "duration_s": 92
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T08:37:16",
+     "arrival": "2026-11-11T08:41:20",
+     "duration_s": 244,
+     "kind": "same_stop",
+     "from_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "to_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "straight_line_m": 0.0,
+     "walking_distance_m": 0,
+     "walking_duration_s": 0,
+     "wait_duration_s": 244,
+     "slack_s": 64,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1504",
+      "route_short_name": "100AUP",
+      "route_long_name": "100AUP",
+      "display_name": "100AUP"
+     },
+     "trip_id": "1504_08_05",
+     "board": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 27,
+     "alight_sequence": 33,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 516,
+     "departure": "2026-11-11T08:41:20",
+     "arrival": "2026-11-11T08:49:56",
+     "duration_s": 516
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 8,
+    "earliest_arrival": 6,
+    "fewest_transfers": 8,
+    "least_walking": 7,
+    "balanced": 8
+   },
+   "warnings": [
+    "Tight transfer: only 1 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMzAiLDgsMTBdLFsiMTUwNl8wOF8xMCIsMjcsMzNdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:40:44",
+   "arrival": "2026-11-11T08:54:59",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 855,
+    "in_vehicle_s": 608,
+    "waiting_s": 247,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 2444
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "3236",
+      "route_short_name": "D-002(-)DOWN",
+      "route_long_name": "D-002(-)DOWN",
+      "display_name": "D-002(-)DOWN"
+     },
+     "trip_id": "3236_08_30",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "board_sequence": 8,
+     "alight_sequence": 10,
+     "intermediate_stop_count": 1,
+     "in_vehicle_s": 92,
+     "departure": "2026-11-11T08:40:44",
+     "arrival": "2026-11-11T08:42:16",
+     "duration_s": 92
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T08:42:16",
+     "arrival": "2026-11-11T08:46:23",
+     "duration_s": 247,
+     "kind": "same_stop",
+     "from_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "to_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "straight_line_m": 0.0,
+     "walking_distance_m": 0,
+     "walking_duration_s": 0,
+     "wait_duration_s": 247,
+     "slack_s": 67,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1506",
+      "route_short_name": "100EXTUP",
+      "route_long_name": "100EXTUP",
+      "display_name": "100EXTUP"
+     },
+     "trip_id": "1506_08_10",
+     "board": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 27,
+     "alight_sequence": 33,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 516,
+     "departure": "2026-11-11T08:46:23",
+     "arrival": "2026-11-11T08:54:59",
+     "duration_s": 516
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 10,
+    "earliest_arrival": 7,
+    "fewest_transfers": 10,
+    "least_walking": 9,
+    "balanced": 10
+   },
+   "warnings": [
+    "Tight transfer: only 1 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMzUiLDgsMTRdLFsiMjUyNl8wN181MCIsMzUsMzhdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:45:44",
+   "arrival": "2026-11-11T09:00:05",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 861,
+    "in_vehicle_s": 691,
+    "waiting_s": 123,
+    "walking_m": 56,
+    "walking_s": 47,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 2744
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2999",
+      "route_short_name": "D-0002(-)DOWN",
+      "route_long_name": "D-0002(-)DOWN",
+      "display_name": "D-0002(-)DOWN"
+     },
+     "trip_id": "2999_08_35",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "board_sequence": 8,
+     "alight_sequence": 14,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 311,
+     "departure": "2026-11-11T08:45:44",
+     "arrival": "2026-11-11T08:50:55",
+     "duration_s": 311
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T08:50:55",
+     "arrival": "2026-11-11T08:53:45",
+     "duration_s": 170,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "to_stop": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "straight_line_m": 42.8,
+     "walking_distance_m": 56,
+     "walking_duration_s": 47,
+     "wait_duration_s": 123,
+     "slack_s": 3,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2526",
+      "route_short_name": "971AUP",
+      "route_long_name": "971AUP",
+      "display_name": "971AUP"
+     },
+     "trip_id": "2526_07_50",
+     "board": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 35,
+     "alight_sequence": 38,
+     "intermediate_stop_count": 2,
+     "in_vehicle_s": 380,
+     "departure": "2026-11-11T08:53:45",
+     "arrival": "2026-11-11T09:00:05",
+     "duration_s": 380
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 13,
+    "earliest_arrival": 8,
+    "fewest_transfers": 13,
+    "least_walking": 22,
+    "balanced": 13
+   },
+   "warnings": [
+    "Transfer involves walking about 56 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfMTUiLDI0LDMwXSxbIjIxOF8wOF8yMSIsMjMsMjZdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:46:22",
+   "arrival": "2026-11-11T09:00:51",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 869,
+    "in_vehicle_s": 691,
+    "waiting_s": 131,
+    "walking_m": 56,
+    "walking_s": 47,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 2782
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1732",
+      "route_short_name": "229UP",
+      "route_long_name": "229UP",
+      "display_name": "229UP"
+     },
+     "trip_id": "1732_08_15",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "board_sequence": 24,
+     "alight_sequence": 30,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 311,
+     "departure": "2026-11-11T08:46:22",
+     "arrival": "2026-11-11T08:51:33",
+     "duration_s": 311
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T08:51:33",
+     "arrival": "2026-11-11T08:54:31",
+     "duration_s": 178,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "to_stop": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "straight_line_m": 42.8,
+     "walking_distance_m": 56,
+     "walking_duration_s": 47,
+     "wait_duration_s": 131,
+     "slack_s": 11,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "218",
+      "route_short_name": "171UP",
+      "route_long_name": "171UP",
+      "display_name": "171UP"
+     },
+     "trip_id": "218_08_21",
+     "board": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 23,
+     "alight_sequence": 26,
+     "intermediate_stop_count": 2,
+     "in_vehicle_s": 380,
+     "departure": "2026-11-11T08:54:31",
+     "arrival": "2026-11-11T09:00:51",
+     "duration_s": 380
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 17,
+    "earliest_arrival": 9,
+    "fewest_transfers": 17,
+    "least_walking": 26,
+    "balanced": 18
+   },
+   "warnings": [
+    "Transfer involves walking about 56 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzM4Iiw4LDE2XV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:54:26",
+   "arrival": "2026-11-11T09:04:42",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 616,
+    "in_vehicle_s": 616,
+    "waiting_s": 0,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 0,
+    "route_count": 1,
+    "leg_count": 1,
+    "wait_before_departure_s": 3266
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "72",
+      "route_short_name": "114UP",
+      "route_long_name": "114UP",
+      "display_name": "114UP"
+     },
+     "trip_id": "72_08_38",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 8,
+     "alight_sequence": 16,
+     "intermediate_stop_count": 7,
+     "in_vehicle_s": 616,
+     "departure": "2026-11-11T08:54:26",
+     "arrival": "2026-11-11T09:04:42",
+     "duration_s": 616
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 2,
+    "earliest_arrival": 10,
+    "fewest_transfers": 2,
+    "least_walking": 2,
+    "balanced": 2
+   },
+   "warnings": [],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTRdLFsiMTUwMl8wNl81MCIsNTQsNTddXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:55:44",
+   "arrival": "2026-11-11T09:10:26",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 882,
+    "in_vehicle_s": 690,
+    "waiting_s": 145,
+    "walking_m": 56,
+    "walking_s": 47,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 3344
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2999",
+      "route_short_name": "D-0002(-)DOWN",
+      "route_long_name": "D-0002(-)DOWN",
+      "display_name": "D-0002(-)DOWN"
+     },
+     "trip_id": "2999_08_45",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "board_sequence": 8,
+     "alight_sequence": 14,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 311,
+     "departure": "2026-11-11T08:55:44",
+     "arrival": "2026-11-11T09:00:55",
+     "duration_s": 311
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:00:55",
+     "arrival": "2026-11-11T09:04:07",
+     "duration_s": 192,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "to_stop": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "straight_line_m": 42.8,
+     "walking_distance_m": 56,
+     "walking_duration_s": 47,
+     "wait_duration_s": 145,
+     "slack_s": 25,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1502",
+      "route_short_name": "0TMS(-)(NS)DOWN",
+      "route_long_name": "0TMS(-)(NS)DOWN",
+      "display_name": "0TMS(-)(NS)DOWN"
+     },
+     "trip_id": "1502_06_50",
+     "board": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 54,
+     "alight_sequence": 57,
+     "intermediate_stop_count": 2,
+     "in_vehicle_s": 379,
+     "departure": "2026-11-11T09:04:07",
+     "arrival": "2026-11-11T09:10:26",
+     "duration_s": 379
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 18,
+    "earliest_arrival": 11,
+    "fewest_transfers": 18,
+    "least_walking": 27,
+    "balanced": 19
+   },
+   "warnings": [
+    "Transfer involves walking about 56 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTBdLFsiOTBfMDhfNTAiLDksMTVdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T08:55:44",
+   "arrival": "2026-11-11T09:10:31",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 887,
+    "in_vehicle_s": 617,
+    "waiting_s": 270,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 3344
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2999",
+      "route_short_name": "D-0002(-)DOWN",
+      "route_long_name": "D-0002(-)DOWN",
+      "display_name": "D-0002(-)DOWN"
+     },
+     "trip_id": "2999_08_45",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "board_sequence": 8,
+     "alight_sequence": 10,
+     "intermediate_stop_count": 1,
+     "in_vehicle_s": 92,
+     "departure": "2026-11-11T08:55:44",
+     "arrival": "2026-11-11T08:57:16",
+     "duration_s": 92
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T08:57:16",
+     "arrival": "2026-11-11T09:01:46",
+     "duration_s": 270,
+     "kind": "same_stop",
+     "from_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "to_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "straight_line_m": 0.0,
+     "walking_distance_m": 0,
+     "walking_duration_s": 0,
+     "wait_duration_s": 270,
+     "slack_s": 90,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "90",
+      "route_short_name": "123UP",
+      "route_long_name": "123UP",
+      "display_name": "123UP"
+     },
+     "trip_id": "90_08_50",
+     "board": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 9,
+     "alight_sequence": 15,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 525,
+     "departure": "2026-11-11T09:01:46",
+     "arrival": "2026-11-11T09:10:31",
+     "duration_s": 525
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 21,
+    "earliest_arrival": 12,
+    "fewest_transfers": 21,
+    "least_walking": 12,
+    "balanced": 14
+   },
+   "warnings": [
+    "Tight transfer: only 1 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfNTAiLDgsMTBdLFsiMTUwNl8wOF8zMCIsMjcsMzNdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:00:44",
+   "arrival": "2026-11-11T09:14:59",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 855,
+    "in_vehicle_s": 608,
+    "waiting_s": 247,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 3644
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "3236",
+      "route_short_name": "D-002(-)DOWN",
+      "route_long_name": "D-002(-)DOWN",
+      "display_name": "D-002(-)DOWN"
+     },
+     "trip_id": "3236_08_50",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "board_sequence": 8,
+     "alight_sequence": 10,
+     "intermediate_stop_count": 1,
+     "in_vehicle_s": 92,
+     "departure": "2026-11-11T09:00:44",
+     "arrival": "2026-11-11T09:02:16",
+     "duration_s": 92
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:02:16",
+     "arrival": "2026-11-11T09:06:23",
+     "duration_s": 247,
+     "kind": "same_stop",
+     "from_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "to_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "straight_line_m": 0.0,
+     "walking_distance_m": 0,
+     "walking_duration_s": 0,
+     "wait_duration_s": 247,
+     "slack_s": 67,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1506",
+      "route_short_name": "100EXTUP",
+      "route_long_name": "100EXTUP",
+      "display_name": "100EXTUP"
+     },
+     "trip_id": "1506_08_30",
+     "board": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 27,
+     "alight_sequence": 33,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 516,
+     "departure": "2026-11-11T09:06:23",
+     "arrival": "2026-11-11T09:14:59",
+     "duration_s": 516
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 11,
+    "earliest_arrival": 13,
+    "fewest_transfers": 11,
+    "least_walking": 10,
+    "balanced": 11
+   },
+   "warnings": [
+    "Tight transfer: only 1 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDhfNTAiLDEwLDE4XV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:05:45",
+   "arrival": "2026-11-11T09:16:02",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 617,
+    "in_vehicle_s": 617,
+    "waiting_s": 0,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 0,
+    "route_count": 1,
+    "leg_count": 1,
+    "wait_before_departure_s": 3945
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1582",
+      "route_short_name": "134UP",
+      "route_long_name": "134UP",
+      "display_name": "134UP"
+     },
+     "trip_id": "1582_08_50",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 10,
+     "alight_sequence": 18,
+     "intermediate_stop_count": 7,
+     "in_vehicle_s": 617,
+     "departure": "2026-11-11T09:05:45",
+     "arrival": "2026-11-11T09:16:02",
+     "duration_s": 617
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 6,
+    "earliest_arrival": 14,
+    "fewest_transfers": 6,
+    "least_walking": 6,
+    "balanced": 6
+   },
+   "warnings": [],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDlfMDAiLDgsMTBdLFsiMTUwNl8wOF80MCIsMjcsMzNdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:10:44",
+   "arrival": "2026-11-11T09:24:59",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 855,
+    "in_vehicle_s": 608,
+    "waiting_s": 247,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 4244
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "3236",
+      "route_short_name": "D-002(-)DOWN",
+      "route_long_name": "D-002(-)DOWN",
+      "display_name": "D-002(-)DOWN"
+     },
+     "trip_id": "3236_09_00",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "board_sequence": 8,
+     "alight_sequence": 10,
+     "intermediate_stop_count": 1,
+     "in_vehicle_s": 92,
+     "departure": "2026-11-11T09:10:44",
+     "arrival": "2026-11-11T09:12:16",
+     "duration_s": 92
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:12:16",
+     "arrival": "2026-11-11T09:16:23",
+     "duration_s": 247,
+     "kind": "same_stop",
+     "from_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "to_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "straight_line_m": 0.0,
+     "walking_distance_m": 0,
+     "walking_duration_s": 0,
+     "wait_duration_s": 247,
+     "slack_s": 67,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1506",
+      "route_short_name": "100EXTUP",
+      "route_long_name": "100EXTUP",
+      "display_name": "100EXTUP"
+     },
+     "trip_id": "1506_08_40",
+     "board": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 27,
+     "alight_sequence": 33,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 516,
+     "departure": "2026-11-11T09:16:23",
+     "arrival": "2026-11-11T09:24:59",
+     "duration_s": 516
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 12,
+    "earliest_arrival": 15,
+    "fewest_transfers": 12,
+    "least_walking": 11,
+    "balanced": 12
+   },
+   "warnings": [
+    "Tight transfer: only 1 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjVfMDhfMTAiLDQwLDQxXSxbIjE1MDZfMDhfNDAiLDI2LDMzXV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:11:34",
+   "arrival": "2026-11-11T09:24:59",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 805,
+    "in_vehicle_s": 619,
+    "waiting_s": 174,
+    "walking_m": 15,
+    "walking_s": 12,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 4294
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "5",
+      "route_short_name": "102DOWN",
+      "route_long_name": "102DOWN",
+      "display_name": "102DOWN"
+     },
+     "trip_id": "5_08_10",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "107",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.68680247086885,
+      "stop_lon": 77.20657711111319
+     },
+     "board_sequence": 40,
+     "alight_sequence": 41,
+     "intermediate_stop_count": 0,
+     "in_vehicle_s": 71,
+     "departure": "2026-11-11T09:11:34",
+     "arrival": "2026-11-11T09:12:45",
+     "duration_s": 71
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:12:45",
+     "arrival": "2026-11-11T09:15:51",
+     "duration_s": 186,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "107",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.68680247086885,
+      "stop_lon": 77.20657711111319
+     },
+     "to_stop": {
+      "stop_id": "209",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.686728,
+      "stop_lon": 77.206656
+     },
+     "straight_line_m": 11.3,
+     "walking_distance_m": 15,
+     "walking_duration_s": 12,
+     "wait_duration_s": 174,
+     "slack_s": 54,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1506",
+      "route_short_name": "100EXTUP",
+      "route_long_name": "100EXTUP",
+      "display_name": "100EXTUP"
+     },
+     "trip_id": "1506_08_40",
+     "board": {
+      "stop_id": "209",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.686728,
+      "stop_lon": 77.206656
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 26,
+     "alight_sequence": 33,
+     "intermediate_stop_count": 6,
+     "in_vehicle_s": 548,
+     "departure": "2026-11-11T09:15:51",
+     "arrival": "2026-11-11T09:24:59",
+     "duration_s": 548
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 7,
+    "earliest_arrival": 16,
+    "fewest_transfers": 7,
+    "least_walking": 14,
+    "balanced": 7
+   },
+   "warnings": [
+    "Transfer involves walking about 15 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMDUiLDgsMTBdLFsiMTUwNF8wOF80NSIsMjcsMzNdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:15:44",
+   "arrival": "2026-11-11T09:29:56",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 852,
+    "in_vehicle_s": 608,
+    "waiting_s": 244,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 4544
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2999",
+      "route_short_name": "D-0002(-)DOWN",
+      "route_long_name": "D-0002(-)DOWN",
+      "display_name": "D-0002(-)DOWN"
+     },
+     "trip_id": "2999_09_05",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "board_sequence": 8,
+     "alight_sequence": 10,
+     "intermediate_stop_count": 1,
+     "in_vehicle_s": 92,
+     "departure": "2026-11-11T09:15:44",
+     "arrival": "2026-11-11T09:17:16",
+     "duration_s": 92
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:17:16",
+     "arrival": "2026-11-11T09:21:20",
+     "duration_s": 244,
+     "kind": "same_stop",
+     "from_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "to_stop": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "straight_line_m": 0.0,
+     "walking_distance_m": 0,
+     "walking_duration_s": 0,
+     "wait_duration_s": 244,
+     "slack_s": 64,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1504",
+      "route_short_name": "100AUP",
+      "route_long_name": "100AUP",
+      "display_name": "100AUP"
+     },
+     "trip_id": "1504_08_45",
+     "board": {
+      "stop_id": "632",
+      "stop_name": "Daulat Ram Collage",
+      "stop_lat": 28.68811543696251,
+      "stop_lon": 77.20639492136038
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 27,
+     "alight_sequence": 33,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 516,
+     "departure": "2026-11-11T09:21:20",
+     "arrival": "2026-11-11T09:29:56",
+     "duration_s": 516
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 9,
+    "earliest_arrival": 17,
+    "fewest_transfers": 9,
+    "least_walking": 8,
+    "balanced": 9
+   },
+   "warnings": [
+    "Tight transfer: only 1 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ5XSxbIjE2ODNfMDlfMDAiLDIxLDI5XV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:21:07",
+   "arrival": "2026-11-11T09:44:59",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 1432,
+    "in_vehicle_s": 1233,
+    "waiting_s": 163,
+    "walking_m": 43,
+    "walking_s": 36,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 4867
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2849",
+      "route_short_name": "913UP",
+      "route_long_name": "913UP",
+      "display_name": "913UP"
+     },
+     "trip_id": "2849_08_21",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "109",
+      "stop_name": "Hansraj College",
+      "stop_lat": 28.6793,
+      "stop_lon": 77.2084
+     },
+     "board_sequence": 45,
+     "alight_sequence": 49,
+     "intermediate_stop_count": 3,
+     "in_vehicle_s": 248,
+     "departure": "2026-11-11T09:21:07",
+     "arrival": "2026-11-11T09:25:15",
+     "duration_s": 248
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:25:15",
+     "arrival": "2026-11-11T09:28:34",
+     "duration_s": 199,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "109",
+      "stop_name": "Hansraj College",
+      "stop_lat": 28.6793,
+      "stop_lon": 77.2084
+     },
+     "to_stop": {
+      "stop_id": "207",
+      "stop_name": "Hansraj College / Malka Ganj",
+      "stop_lat": 28.679067,
+      "stop_lon": 77.208183
+     },
+     "straight_line_m": 33.5,
+     "walking_distance_m": 43,
+     "walking_duration_s": 36,
+     "wait_duration_s": 163,
+     "slack_s": 43,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1683",
+      "route_short_name": "19BUP",
+      "route_long_name": "19BUP",
+      "display_name": "19BUP"
+     },
+     "trip_id": "1683_09_00",
+     "board": {
+      "stop_id": "207",
+      "stop_name": "Hansraj College / Malka Ganj",
+      "stop_lat": 28.679067,
+      "stop_lon": 77.208183
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 21,
+     "alight_sequence": 29,
+     "intermediate_stop_count": 7,
+     "in_vehicle_s": 985,
+     "departure": "2026-11-11T09:28:34",
+     "arrival": "2026-11-11T09:44:59",
+     "duration_s": 985
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 26,
+    "earliest_arrival": 21,
+    "fewest_transfers": 26,
+    "least_walking": 20,
+    "balanced": 26
+   },
+   "warnings": [
+    "Transfer involves walking about 43 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ3XSxbIjEwXzA5XzI1Iiw4LDE1XV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:21:07",
+   "arrival": "2026-11-11T09:50:23",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 1756,
+    "in_vehicle_s": 749,
+    "waiting_s": 995,
+    "walking_m": 15,
+    "walking_s": 12,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 4867
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2849",
+      "route_short_name": "913UP",
+      "route_long_name": "913UP",
+      "display_name": "913UP"
+     },
+     "trip_id": "2849_08_21",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "107",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.68680247086885,
+      "stop_lon": 77.20657711111319
+     },
+     "board_sequence": 45,
+     "alight_sequence": 47,
+     "intermediate_stop_count": 1,
+     "in_vehicle_s": 72,
+     "departure": "2026-11-11T09:21:07",
+     "arrival": "2026-11-11T09:22:19",
+     "duration_s": 72
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:22:19",
+     "arrival": "2026-11-11T09:39:06",
+     "duration_s": 1007,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "107",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.68680247086885,
+      "stop_lon": 77.20657711111319
+     },
+     "to_stop": {
+      "stop_id": "209",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.686728,
+      "stop_lon": 77.206656
+     },
+     "straight_line_m": 11.3,
+     "walking_distance_m": 15,
+     "walking_duration_s": 12,
+     "wait_duration_s": 995,
+     "slack_s": 875,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "10",
+      "route_short_name": "102UP",
+      "route_long_name": "102UP",
+      "display_name": "102UP"
+     },
+     "trip_id": "10_09_25",
+     "board": {
+      "stop_id": "209",
+      "stop_name": "Ramjas College / Mourice Nagar 2",
+      "stop_lat": 28.686728,
+      "stop_lon": 77.206656
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 8,
+     "alight_sequence": 15,
+     "intermediate_stop_count": 6,
+     "in_vehicle_s": 677,
+     "departure": "2026-11-11T09:39:06",
+     "arrival": "2026-11-11T09:50:23",
+     "duration_s": 677
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 27,
+    "earliest_arrival": 24,
+    "fewest_transfers": 27,
+    "least_walking": 16,
+    "balanced": 27
+   },
+   "warnings": [
+    "Transfer involves walking about 15 m between two different stops (estimated from coordinates, not a surveyed route)."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDUwXSxbIjE1MjJfMDlfMTAiLDE4LDMwXV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:21:07",
+   "arrival": "2026-11-11T09:52:45",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 1898,
+    "in_vehicle_s": 1183,
+    "waiting_s": 715,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 4867
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2849",
+      "route_short_name": "913UP",
+      "route_long_name": "913UP",
+      "display_name": "913UP"
+     },
+     "trip_id": "2849_08_21",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "4374",
+      "stop_name": "Hansraj College / Malka Ganj",
+      "stop_lat": 28.67862710231039,
+      "stop_lon": 77.20985342255138
+     },
+     "board_sequence": 45,
+     "alight_sequence": 50,
+     "intermediate_stop_count": 4,
+     "in_vehicle_s": 280,
+     "departure": "2026-11-11T09:21:07",
+     "arrival": "2026-11-11T09:25:47",
+     "duration_s": 280
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:25:47",
+     "arrival": "2026-11-11T09:37:42",
+     "duration_s": 715,
+     "kind": "same_stop",
+     "from_stop": {
+      "stop_id": "4374",
+      "stop_name": "Hansraj College / Malka Ganj",
+      "stop_lat": 28.67862710231039,
+      "stop_lon": 77.20985342255138
+     },
+     "to_stop": {
+      "stop_id": "4374",
+      "stop_name": "Hansraj College / Malka Ganj",
+      "stop_lat": 28.67862710231039,
+      "stop_lon": 77.20985342255138
+     },
+     "straight_line_m": 0.0,
+     "walking_distance_m": 0,
+     "walking_duration_s": 0,
+     "wait_duration_s": 715,
+     "slack_s": 535,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1522",
+      "route_short_name": "109UP",
+      "route_long_name": "109UP",
+      "display_name": "109UP"
+     },
+     "trip_id": "1522_09_10",
+     "board": {
+      "stop_id": "4374",
+      "stop_name": "Hansraj College / Malka Ganj",
+      "stop_lat": 28.67862710231039,
+      "stop_lon": 77.20985342255138
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 18,
+     "alight_sequence": 30,
+     "intermediate_stop_count": 11,
+     "in_vehicle_s": 903,
+     "departure": "2026-11-11T09:37:42",
+     "arrival": "2026-11-11T09:52:45",
+     "duration_s": 903
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 29,
+    "earliest_arrival": 26,
+    "fewest_transfers": 29,
+    "least_walking": 13,
+    "balanced": 29
+   },
+   "warnings": [],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMwXSxbIjE2MDBfMDlfMjAiLDgsMTFdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:21:22",
+   "arrival": "2026-11-11T09:36:05",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 883,
+    "in_vehicle_s": 690,
+    "waiting_s": 146,
+    "walking_m": 56,
+    "walking_s": 47,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 4882
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1732",
+      "route_short_name": "229UP",
+      "route_long_name": "229UP",
+      "display_name": "229UP"
+     },
+     "trip_id": "1732_08_50",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "board_sequence": 24,
+     "alight_sequence": 30,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 311,
+     "departure": "2026-11-11T09:21:22",
+     "arrival": "2026-11-11T09:26:33",
+     "duration_s": 311
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:26:33",
+     "arrival": "2026-11-11T09:29:46",
+     "duration_s": 193,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "to_stop": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "straight_line_m": 42.8,
+     "walking_distance_m": 56,
+     "walking_duration_s": 47,
+     "wait_duration_s": 146,
+     "slack_s": 26,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1600",
+      "route_short_name": "145UP",
+      "route_long_name": "145UP",
+      "display_name": "145UP"
+     },
+     "trip_id": "1600_09_20",
+     "board": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 8,
+     "alight_sequence": 11,
+     "intermediate_stop_count": 2,
+     "in_vehicle_s": 379,
+     "departure": "2026-11-11T09:29:46",
+     "arrival": "2026-11-11T09:36:05",
+     "duration_s": 379
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 20,
+    "earliest_arrival": 18,
+    "fewest_transfers": 20,
+    "least_walking": 29,
+    "balanced": 21
+   },
+   "warnings": [
+    "Transfer involves walking about 56 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMyXSxbIjE1MDJfMDdfMjAiLDUyLDU3XV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:21:22",
+   "arrival": "2026-11-11T09:40:26",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 1144,
+    "in_vehicle_s": 975,
+    "waiting_s": 131,
+    "walking_m": 46,
+    "walking_s": 38,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 4882
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1732",
+      "route_short_name": "229UP",
+      "route_long_name": "229UP",
+      "display_name": "229UP"
+     },
+     "trip_id": "1732_08_50",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "260",
+      "stop_name": "Mall Road Ring Road",
+      "stop_lat": 28.69364473866174,
+      "stop_lon": 77.21879243117476
+     },
+     "board_sequence": 24,
+     "alight_sequence": 32,
+     "intermediate_stop_count": 7,
+     "in_vehicle_s": 453,
+     "departure": "2026-11-11T09:21:22",
+     "arrival": "2026-11-11T09:28:55",
+     "duration_s": 453
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:28:55",
+     "arrival": "2026-11-11T09:31:44",
+     "duration_s": 169,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "260",
+      "stop_name": "Mall Road Ring Road",
+      "stop_lat": 28.69364473866174,
+      "stop_lon": 77.21879243117476
+     },
+     "to_stop": {
+      "stop_id": "278",
+      "stop_name": "Mall Road Ring Road",
+      "stop_lat": 28.693646,
+      "stop_lon": 77.218432
+     },
+     "straight_line_m": 35.2,
+     "walking_distance_m": 46,
+     "walking_duration_s": 38,
+     "wait_duration_s": 131,
+     "slack_s": 11,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1502",
+      "route_short_name": "0TMS(-)(NS)DOWN",
+      "route_long_name": "0TMS(-)(NS)DOWN",
+      "display_name": "0TMS(-)(NS)DOWN"
+     },
+     "trip_id": "1502_07_20",
+     "board": {
+      "stop_id": "278",
+      "stop_name": "Mall Road Ring Road",
+      "stop_lat": 28.693646,
+      "stop_lon": 77.218432
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 52,
+     "alight_sequence": 57,
+     "intermediate_stop_count": 4,
+     "in_vehicle_s": 522,
+     "departure": "2026-11-11T09:31:44",
+     "arrival": "2026-11-11T09:40:26",
+     "duration_s": 522
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 24,
+    "earliest_arrival": 19,
+    "fewest_transfers": 24,
+    "least_walking": 21,
+    "balanced": 24
+   },
+   "warnings": [
+    "Transfer involves walking about 46 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM0XSxbIjI1MzBfMDhfMzUiLDMyLDM4XV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:21:22",
+   "arrival": "2026-11-11T09:45:11",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 1429,
+    "in_vehicle_s": 1156,
+    "waiting_s": 243,
+    "walking_m": 36,
+    "walking_s": 30,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 4882
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1732",
+      "route_short_name": "229UP",
+      "route_long_name": "229UP",
+      "display_name": "229UP"
+     },
+     "trip_id": "1732_08_50",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "1944",
+      "stop_name": "Banarsi Daas Estate Timarpur",
+      "stop_lat": 28.69717768164348,
+      "stop_lon": 77.22044419576909
+     },
+     "board_sequence": 24,
+     "alight_sequence": 34,
+     "intermediate_stop_count": 9,
+     "in_vehicle_s": 541,
+     "departure": "2026-11-11T09:21:22",
+     "arrival": "2026-11-11T09:30:23",
+     "duration_s": 541
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:30:23",
+     "arrival": "2026-11-11T09:34:56",
+     "duration_s": 273,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "1944",
+      "stop_name": "Banarsi Daas Estate Timarpur",
+      "stop_lat": 28.69717768164348,
+      "stop_lon": 77.22044419576909
+     },
+     "to_stop": {
+      "stop_id": "648",
+      "stop_name": "Banarsi Daas Estate Timarpur",
+      "stop_lat": 28.697403,
+      "stop_lon": 77.220567
+     },
+     "straight_line_m": 27.8,
+     "walking_distance_m": 36,
+     "walking_duration_s": 30,
+     "wait_duration_s": 243,
+     "slack_s": 123,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2530",
+      "route_short_name": "971UP",
+      "route_long_name": "971UP",
+      "display_name": "971UP"
+     },
+     "trip_id": "2530_08_35",
+     "board": {
+      "stop_id": "648",
+      "stop_name": "Banarsi Daas Estate Timarpur",
+      "stop_lat": 28.697403,
+      "stop_lon": 77.220567
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 32,
+     "alight_sequence": 38,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 615,
+     "departure": "2026-11-11T09:34:56",
+     "arrival": "2026-11-11T09:45:11",
+     "duration_s": 615
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 25,
+    "earliest_arrival": 22,
+    "fewest_transfers": 25,
+    "least_walking": 19,
+    "balanced": 25
+   },
+   "warnings": [
+    "Transfer involves walking about 36 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 2 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM3XSxbIjE3NDVfMDhfNTUiLDI2LDM1XV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:21:22",
+   "arrival": "2026-11-11T09:51:21",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 1799,
+    "in_vehicle_s": 1634,
+    "waiting_s": 150,
+    "walking_m": 18,
+    "walking_s": 15,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 4882
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1732",
+      "route_short_name": "229UP",
+      "route_long_name": "229UP",
+      "display_name": "229UP"
+     },
+     "trip_id": "1732_08_50",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "640",
+      "stop_name": "Police Station Timarpur",
+      "stop_lat": 28.70745868605622,
+      "stop_lon": 77.22427418719879
+     },
+     "board_sequence": 24,
+     "alight_sequence": 37,
+     "intermediate_stop_count": 12,
+     "in_vehicle_s": 783,
+     "departure": "2026-11-11T09:21:22",
+     "arrival": "2026-11-11T09:34:25",
+     "duration_s": 783
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:34:25",
+     "arrival": "2026-11-11T09:37:10",
+     "duration_s": 165,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "640",
+      "stop_name": "Police Station Timarpur",
+      "stop_lat": 28.70745868605622,
+      "stop_lon": 77.22427418719879
+     },
+     "to_stop": {
+      "stop_id": "7641",
+      "stop_name": "Police Station Timarpur",
+      "stop_lat": 28.70745,
+      "stop_lon": 77.224417
+     },
+     "straight_line_m": 14.0,
+     "walking_distance_m": 18,
+     "walking_duration_s": 15,
+     "wait_duration_s": 150,
+     "slack_s": 30,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1745",
+      "route_short_name": "235DOWN",
+      "route_long_name": "235DOWN",
+      "display_name": "235DOWN"
+     },
+     "trip_id": "1745_08_55",
+     "board": {
+      "stop_id": "7641",
+      "stop_name": "Police Station Timarpur",
+      "stop_lat": 28.70745,
+      "stop_lon": 77.224417
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 26,
+     "alight_sequence": 35,
+     "intermediate_stop_count": 8,
+     "in_vehicle_s": 851,
+     "departure": "2026-11-11T09:37:10",
+     "arrival": "2026-11-11T09:51:21",
+     "duration_s": 851
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 28,
+    "earliest_arrival": 25,
+    "fewest_transfers": 28,
+    "least_walking": 17,
+    "balanced": 28
+   },
+   "warnings": [
+    "Transfer involves walking about 18 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMTUiLDgsMTRdLFsiMTUwMl8wN18yMCIsNTQsNTddXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:25:44",
+   "arrival": "2026-11-11T09:40:26",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 882,
+    "in_vehicle_s": 690,
+    "waiting_s": 145,
+    "walking_m": 56,
+    "walking_s": 47,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 5144
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2999",
+      "route_short_name": "D-0002(-)DOWN",
+      "route_long_name": "D-0002(-)DOWN",
+      "display_name": "D-0002(-)DOWN"
+     },
+     "trip_id": "2999_09_15",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "board_sequence": 8,
+     "alight_sequence": 14,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 311,
+     "departure": "2026-11-11T09:25:44",
+     "arrival": "2026-11-11T09:30:55",
+     "duration_s": 311
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:30:55",
+     "arrival": "2026-11-11T09:34:07",
+     "duration_s": 192,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "to_stop": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "straight_line_m": 42.8,
+     "walking_distance_m": 56,
+     "walking_duration_s": 47,
+     "wait_duration_s": 145,
+     "slack_s": 25,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1502",
+      "route_short_name": "0TMS(-)(NS)DOWN",
+      "route_long_name": "0TMS(-)(NS)DOWN",
+      "display_name": "0TMS(-)(NS)DOWN"
+     },
+     "trip_id": "1502_07_20",
+     "board": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 54,
+     "alight_sequence": 57,
+     "intermediate_stop_count": 2,
+     "in_vehicle_s": 379,
+     "departure": "2026-11-11T09:34:07",
+     "arrival": "2026-11-11T09:40:26",
+     "duration_s": 379
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 19,
+    "earliest_arrival": 20,
+    "fewest_transfers": 19,
+    "least_walking": 28,
+    "balanced": 20
+   },
+   "warnings": [
+    "Transfer involves walking about 56 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsMTRdLFsiMTA5NV8wOV8zMCIsMTEsMTRdXQ",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:35:44",
+   "arrival": "2026-11-11T09:50:08",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 864,
+    "in_vehicle_s": 690,
+    "waiting_s": 127,
+    "walking_m": 56,
+    "walking_s": 47,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 5744
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2999",
+      "route_short_name": "D-0002(-)DOWN",
+      "route_long_name": "D-0002(-)DOWN",
+      "display_name": "D-0002(-)DOWN"
+     },
+     "trip_id": "2999_09_25",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "board_sequence": 8,
+     "alight_sequence": 14,
+     "intermediate_stop_count": 5,
+     "in_vehicle_s": 311,
+     "departure": "2026-11-11T09:35:44",
+     "arrival": "2026-11-11T09:40:55",
+     "duration_s": 311
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:40:55",
+     "arrival": "2026-11-11T09:43:49",
+     "duration_s": 174,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "258",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696197,
+      "stop_lon": 77.21214
+     },
+     "to_stop": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "straight_line_m": 42.8,
+     "walking_distance_m": 56,
+     "walking_duration_s": 47,
+     "wait_duration_s": 127,
+     "slack_s": 7,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1095",
+      "route_short_name": "921EXTUP",
+      "route_long_name": "921EXTUP",
+      "display_name": "921EXTUP"
+     },
+     "trip_id": "1095_09_30",
+     "board": {
+      "stop_id": "280",
+      "stop_name": "INS Hostel",
+      "stop_lat": 28.696149,
+      "stop_lon": 77.211705
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 11,
+     "alight_sequence": 14,
+     "intermediate_stop_count": 2,
+     "in_vehicle_s": 379,
+     "departure": "2026-11-11T09:43:49",
+     "arrival": "2026-11-11T09:50:08",
+     "duration_s": 379
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 14,
+    "earliest_arrival": 23,
+    "fewest_transfers": 14,
+    "least_walking": 23,
+    "balanced": 15
+   },
+   "warnings": [
+    "Transfer involves walking about 56 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 0 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsOV0sWyIxNTIyXzA5XzEwIiwyMiwzMF1d",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:35:44",
+   "arrival": "2026-11-11T09:52:45",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 1021,
+    "in_vehicle_s": 729,
+    "waiting_s": 274,
+    "walking_m": 22,
+    "walking_s": 18,
+    "transfers": 1,
+    "route_count": 2,
+    "leg_count": 3,
+    "wait_before_departure_s": 5744
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "2999",
+      "route_short_name": "D-0002(-)DOWN",
+      "route_long_name": "D-0002(-)DOWN",
+      "display_name": "D-0002(-)DOWN"
+     },
+     "trip_id": "2999_09_25",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "631",
+      "stop_name": "Maurice Nagar II",
+      "stop_lat": 28.6865,
+      "stop_lon": 77.205567
+     },
+     "board_sequence": 8,
+     "alight_sequence": 9,
+     "intermediate_stop_count": 0,
+     "in_vehicle_s": 52,
+     "departure": "2026-11-11T09:35:44",
+     "arrival": "2026-11-11T09:36:36",
+     "duration_s": 52
+    },
+    {
+     "type": "transfer",
+     "departure": "2026-11-11T09:36:36",
+     "arrival": "2026-11-11T09:41:28",
+     "duration_s": 292,
+     "kind": "walk",
+     "from_stop": {
+      "stop_id": "631",
+      "stop_name": "Maurice Nagar II",
+      "stop_lat": 28.6865,
+      "stop_lon": 77.205567
+     },
+     "to_stop": {
+      "stop_id": "652",
+      "stop_name": "Maurice Nagar II",
+      "stop_lat": 28.68655,
+      "stop_lon": 77.205733
+     },
+     "straight_line_m": 17.1,
+     "walking_distance_m": 22,
+     "walking_duration_s": 18,
+     "wait_duration_s": 274,
+     "slack_s": 154,
+     "distance_basis": "straight_line_estimate"
+    },
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "1522",
+      "route_short_name": "109UP",
+      "route_long_name": "109UP",
+      "display_name": "109UP"
+     },
+     "trip_id": "1522_09_10",
+     "board": {
+      "stop_id": "652",
+      "stop_name": "Maurice Nagar II",
+      "stop_lat": 28.68655,
+      "stop_lon": 77.205733
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 22,
+     "alight_sequence": 30,
+     "intermediate_stop_count": 7,
+     "in_vehicle_s": 677,
+     "departure": "2026-11-11T09:41:28",
+     "arrival": "2026-11-11T09:52:45",
+     "duration_s": 677
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 23,
+    "earliest_arrival": 27,
+    "fewest_transfers": 23,
+    "least_walking": 18,
+    "balanced": 23
+   },
+   "warnings": [
+    "Transfer involves walking about 22 m between two different stops (estimated from coordinates, not a surveyed route).",
+    "Tight transfer: only 2 min of margin beyond the minimum change time. A late bus would break it."
+   ],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzMwIiw4LDE2XV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:46:26",
+   "arrival": "2026-11-11T09:56:42",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 616,
+    "in_vehicle_s": 616,
+    "waiting_s": 0,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 0,
+    "route_count": 1,
+    "leg_count": 1,
+    "wait_before_departure_s": 6386
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "72",
+      "route_short_name": "114UP",
+      "route_long_name": "114UP",
+      "display_name": "114UP"
+     },
+     "trip_id": "72_09_30",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 8,
+     "alight_sequence": 16,
+     "intermediate_stop_count": 7,
+     "in_vehicle_s": 616,
+     "departure": "2026-11-11T09:46:26",
+     "arrival": "2026-11-11T09:56:42",
+     "duration_s": 616
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 3,
+    "earliest_arrival": 28,
+    "fewest_transfers": 3,
+    "least_walking": 3,
+    "balanced": 3
+   },
+   "warnings": [],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  },
+  {
+   "id": "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzQzIiw4LDE2XV0",
+   "service_date": "2026-11-11",
+   "departure": "2026-11-11T09:59:26",
+   "arrival": "2026-11-11T10:09:42",
+   "origin": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "destination": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "metrics": {
+    "duration_s": 616,
+    "in_vehicle_s": 616,
+    "waiting_s": 0,
+    "walking_m": 0,
+    "walking_s": 0,
+    "transfers": 0,
+    "route_count": 1,
+    "leg_count": 1,
+    "wait_before_departure_s": 7166
+   },
+   "legs": [
+    {
+     "type": "bus",
+     "route": {
+      "route_id": "72",
+      "route_short_name": "114UP",
+      "route_long_name": "114UP",
+      "display_name": "114UP"
+     },
+     "trip_id": "72_09_43",
+     "board": {
+      "stop_id": "106",
+      "stop_name": "Banglow Road / Police Station Roop Nagar",
+      "stop_lat": 28.684767,
+      "stop_lon": 77.203767
+     },
+     "alight": {
+      "stop_id": "216",
+      "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+      "stop_lat": 28.70274039274613,
+      "stop_lon": 77.19380453467598
+     },
+     "board_sequence": 8,
+     "alight_sequence": 16,
+     "intermediate_stop_count": 7,
+     "in_vehicle_s": 616,
+     "departure": "2026-11-11T09:59:26",
+     "arrival": "2026-11-11T10:09:42",
+     "duration_s": 616
+    }
+   ],
+   "labels": [],
+   "ranks": {
+    "fastest": 4,
+    "earliest_arrival": 29,
+    "fewest_transfers": 4,
+    "least_walking": 4,
+    "balanced": 4
+   },
+   "warnings": [],
+   "valid": true,
+   "schedule_basis": "static_gtfs_schedule",
+   "realtime": false,
+   "geometry_status": "not_requested"
+  }
+ ],
+ "rankings": {
+  "fastest": [
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzEyIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzM4Iiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzMwIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzQzIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDdfNTAiLDEwLDE4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDhfNTAiLDEwLDE4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjVfMDhfMTAiLDQwLDQxXSxbIjE1MDZfMDhfNDAiLDI2LDMzXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMjUiLDgsMTBdLFsiMTUwNF8wOF8wNSIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMDUiLDgsMTBdLFsiMTUwNF8wOF80NSIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMzAiLDgsMTBdLFsiMTUwNl8wOF8xMCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfNTAiLDgsMTBdLFsiMTUwNl8wOF8zMCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDlfMDAiLDgsMTBdLFsiMTUwNl8wOF80MCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMzUiLDgsMTRdLFsiMjUyNl8wN181MCIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsMTRdLFsiMTA5NV8wOV8zMCIsMTEsMTRdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMTAiLDgsMTRdLFsiMjUzMF8wN18yNSIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMjAiLDgsMTRdLFsiMjUzMF8wN18zNSIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfMTUiLDI0LDMwXSxbIjIxOF8wOF8yMSIsMjMsMjZdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTRdLFsiMTUwMl8wNl81MCIsNTQsNTddXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMTUiLDgsMTRdLFsiMTUwMl8wN18yMCIsNTQsNTddXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMwXSxbIjE2MDBfMDlfMjAiLDgsMTFdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTBdLFsiOTBfMDhfNTAiLDksMTVdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjVfMDdfMjAiLDQwLDQxXSxbIjE1MjJfMDdfNTUiLDIxLDMwXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsOV0sWyIxNTIyXzA5XzEwIiwyMiwzMF1d",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMyXSxbIjE1MDJfMDdfMjAiLDUyLDU3XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM0XSxbIjI1MzBfMDhfMzUiLDMyLDM4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ5XSxbIjE2ODNfMDlfMDAiLDIxLDI5XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ3XSxbIjEwXzA5XzI1Iiw4LDE1XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM3XSxbIjE3NDVfMDhfNTUiLDI2LDM1XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDUwXSxbIjE1MjJfMDlfMTAiLDE4LDMwXV0"
+  ],
+  "earliest_arrival": [
+   "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDdfNTAiLDEwLDE4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMTAiLDgsMTRdLFsiMjUzMF8wN18yNSIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjVfMDdfMjAiLDQwLDQxXSxbIjE1MjJfMDdfNTUiLDIxLDMwXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzEyIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMjAiLDgsMTRdLFsiMjUzMF8wN18zNSIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMjUiLDgsMTBdLFsiMTUwNF8wOF8wNSIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMzAiLDgsMTBdLFsiMTUwNl8wOF8xMCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMzUiLDgsMTRdLFsiMjUyNl8wN181MCIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfMTUiLDI0LDMwXSxbIjIxOF8wOF8yMSIsMjMsMjZdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzM4Iiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTRdLFsiMTUwMl8wNl81MCIsNTQsNTddXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTBdLFsiOTBfMDhfNTAiLDksMTVdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfNTAiLDgsMTBdLFsiMTUwNl8wOF8zMCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDhfNTAiLDEwLDE4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDlfMDAiLDgsMTBdLFsiMTUwNl8wOF80MCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjVfMDhfMTAiLDQwLDQxXSxbIjE1MDZfMDhfNDAiLDI2LDMzXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMDUiLDgsMTBdLFsiMTUwNF8wOF80NSIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMwXSxbIjE2MDBfMDlfMjAiLDgsMTFdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMyXSxbIjE1MDJfMDdfMjAiLDUyLDU3XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMTUiLDgsMTRdLFsiMTUwMl8wN18yMCIsNTQsNTddXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ5XSxbIjE2ODNfMDlfMDAiLDIxLDI5XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM0XSxbIjI1MzBfMDhfMzUiLDMyLDM4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsMTRdLFsiMTA5NV8wOV8zMCIsMTEsMTRdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ3XSxbIjEwXzA5XzI1Iiw4LDE1XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM3XSxbIjE3NDVfMDhfNTUiLDI2LDM1XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDUwXSxbIjE1MjJfMDlfMTAiLDE4LDMwXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsOV0sWyIxNTIyXzA5XzEwIiwyMiwzMF1d",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzMwIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzQzIiw4LDE2XV0"
+  ],
+  "fewest_transfers": [
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzEyIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzM4Iiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzMwIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzQzIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDdfNTAiLDEwLDE4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDhfNTAiLDEwLDE4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjVfMDhfMTAiLDQwLDQxXSxbIjE1MDZfMDhfNDAiLDI2LDMzXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMjUiLDgsMTBdLFsiMTUwNF8wOF8wNSIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMDUiLDgsMTBdLFsiMTUwNF8wOF80NSIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMzAiLDgsMTBdLFsiMTUwNl8wOF8xMCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfNTAiLDgsMTBdLFsiMTUwNl8wOF8zMCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDlfMDAiLDgsMTBdLFsiMTUwNl8wOF80MCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMzUiLDgsMTRdLFsiMjUyNl8wN181MCIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsMTRdLFsiMTA5NV8wOV8zMCIsMTEsMTRdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMTAiLDgsMTRdLFsiMjUzMF8wN18yNSIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMjAiLDgsMTRdLFsiMjUzMF8wN18zNSIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfMTUiLDI0LDMwXSxbIjIxOF8wOF8yMSIsMjMsMjZdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTRdLFsiMTUwMl8wNl81MCIsNTQsNTddXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMTUiLDgsMTRdLFsiMTUwMl8wN18yMCIsNTQsNTddXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMwXSxbIjE2MDBfMDlfMjAiLDgsMTFdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTBdLFsiOTBfMDhfNTAiLDksMTVdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjVfMDdfMjAiLDQwLDQxXSxbIjE1MjJfMDdfNTUiLDIxLDMwXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsOV0sWyIxNTIyXzA5XzEwIiwyMiwzMF1d",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMyXSxbIjE1MDJfMDdfMjAiLDUyLDU3XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM0XSxbIjI1MzBfMDhfMzUiLDMyLDM4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ5XSxbIjE2ODNfMDlfMDAiLDIxLDI5XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ3XSxbIjEwXzA5XzI1Iiw4LDE1XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM3XSxbIjE3NDVfMDhfNTUiLDI2LDM1XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDUwXSxbIjE1MjJfMDlfMTAiLDE4LDMwXV0"
+  ],
+  "least_walking": [
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzEyIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzM4Iiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzMwIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzQzIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDdfNTAiLDEwLDE4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDhfNTAiLDEwLDE4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMjUiLDgsMTBdLFsiMTUwNF8wOF8wNSIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMDUiLDgsMTBdLFsiMTUwNF8wOF80NSIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMzAiLDgsMTBdLFsiMTUwNl8wOF8xMCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfNTAiLDgsMTBdLFsiMTUwNl8wOF8zMCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDlfMDAiLDgsMTBdLFsiMTUwNl8wOF80MCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTBdLFsiOTBfMDhfNTAiLDksMTVdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDUwXSxbIjE1MjJfMDlfMTAiLDE4LDMwXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjVfMDhfMTAiLDQwLDQxXSxbIjE1MDZfMDhfNDAiLDI2LDMzXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjVfMDdfMjAiLDQwLDQxXSxbIjE1MjJfMDdfNTUiLDIxLDMwXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ3XSxbIjEwXzA5XzI1Iiw4LDE1XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM3XSxbIjE3NDVfMDhfNTUiLDI2LDM1XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsOV0sWyIxNTIyXzA5XzEwIiwyMiwzMF1d",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM0XSxbIjI1MzBfMDhfMzUiLDMyLDM4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ5XSxbIjE2ODNfMDlfMDAiLDIxLDI5XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMyXSxbIjE1MDJfMDdfMjAiLDUyLDU3XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMzUiLDgsMTRdLFsiMjUyNl8wN181MCIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsMTRdLFsiMTA5NV8wOV8zMCIsMTEsMTRdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMTAiLDgsMTRdLFsiMjUzMF8wN18yNSIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMjAiLDgsMTRdLFsiMjUzMF8wN18zNSIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfMTUiLDI0LDMwXSxbIjIxOF8wOF8yMSIsMjMsMjZdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTRdLFsiMTUwMl8wNl81MCIsNTQsNTddXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMTUiLDgsMTRdLFsiMTUwMl8wN18yMCIsNTQsNTddXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMwXSxbIjE2MDBfMDlfMjAiLDgsMTFdXQ"
+  ],
+  "balanced": [
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzEyIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzM4Iiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzMwIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjcyXzA5XzQzIiw4LDE2XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDdfNTAiLDEwLDE4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDhfNTAiLDEwLDE4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjVfMDhfMTAiLDQwLDQxXSxbIjE1MDZfMDhfNDAiLDI2LDMzXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMjUiLDgsMTBdLFsiMTUwNF8wOF8wNSIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMDUiLDgsMTBdLFsiMTUwNF8wOF80NSIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMzAiLDgsMTBdLFsiMTUwNl8wOF8xMCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfNTAiLDgsMTBdLFsiMTUwNl8wOF8zMCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDlfMDAiLDgsMTBdLFsiMTUwNl8wOF80MCIsMjcsMzNdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfMzUiLDgsMTRdLFsiMjUyNl8wN181MCIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTBdLFsiOTBfMDhfNTAiLDksMTVdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsMTRdLFsiMTA5NV8wOV8zMCIsMTEsMTRdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMTAiLDgsMTRdLFsiMjUzMF8wN18yNSIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjMyMzZfMDhfMjAiLDgsMTRdLFsiMjUzMF8wN18zNSIsMzUsMzhdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfMTUiLDI0LDMwXSxbIjIxOF8wOF8yMSIsMjMsMjZdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDhfNDUiLDgsMTRdLFsiMTUwMl8wNl81MCIsNTQsNTddXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMTUiLDgsMTRdLFsiMTUwMl8wN18yMCIsNTQsNTddXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMwXSxbIjE2MDBfMDlfMjAiLDgsMTFdXQ",
+   "j1.WyIyMDI2LTExLTExIixbIjVfMDdfMjAiLDQwLDQxXSxbIjE1MjJfMDdfNTUiLDIxLDMwXV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI5OTlfMDlfMjUiLDgsOV0sWyIxNTIyXzA5XzEwIiwyMiwzMF1d",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDMyXSxbIjE1MDJfMDdfMjAiLDUyLDU3XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM0XSxbIjI1MzBfMDhfMzUiLDMyLDM4XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ5XSxbIjE2ODNfMDlfMDAiLDIxLDI5XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDQ3XSxbIjEwXzA5XzI1Iiw4LDE1XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjE3MzJfMDhfNTAiLDI0LDM3XSxbIjE3NDVfMDhfNTUiLDI2LDM1XV0",
+   "j1.WyIyMDI2LTExLTExIixbIjI4NDlfMDhfMjEiLDQ1LDUwXSxbIjE1MjJfMDlfMTAiLDE4LDMwXV0"
+  ]
+ },
+ "best": {
+  "fastest": "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzEyIiw4LDE2XV0",
+  "earliest_arrival": "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDdfNTAiLDEwLDE4XV0",
+  "fewest_transfers": "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzEyIiw4LDE2XV0",
+  "least_walking": "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzEyIiw4LDE2XV0",
+  "balanced": "j1.WyIyMDI2LTExLTExIixbIjcyXzA4XzEyIiw4LDE2XV0"
+ },
+ "meta": {
+  "compared_count": 29,
+  "returned_count": 29,
+  "direct_count": 6,
+  "transfer_count": 23,
+  "truncated": false,
+  "schedule_basis": "static_gtfs_schedule",
+  "realtime": false,
+  "crowd": "NOT_AVAILABLE",
+  "elapsed_ms": 0
+ },
+ "notices": [
+  "Times are from the static GTFS timetable. They are scheduled times, not live arrivals or predictions.",
+  "Walking between transfer stops is estimated from stop coordinates (no footpath network is published).",
+  "Crowd levels are not available: no passenger-load data is connected."
+ ]
+}

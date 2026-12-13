@@ -1,0 +1,202 @@
+{
+ "id": "j1.WyIyMDI2LTExLTExIixbIjE1ODJfMDdfNTAiLDEwLDE4XV0",
+ "service_date": "2026-11-11",
+ "departure": "2026-11-11T08:05:45",
+ "arrival": "2026-11-11T08:16:02",
+ "origin": {
+  "stop_id": "106",
+  "stop_name": "Banglow Road / Police Station Roop Nagar",
+  "stop_lat": 28.684767,
+  "stop_lon": 77.203767
+ },
+ "destination": {
+  "stop_id": "216",
+  "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+  "stop_lat": 28.70274039274613,
+  "stop_lon": 77.19380453467598
+ },
+ "metrics": {
+  "duration_s": 617,
+  "in_vehicle_s": 617,
+  "waiting_s": 0,
+  "walking_m": 0,
+  "walking_s": 0,
+  "transfers": 0,
+  "route_count": 1,
+  "leg_count": 1,
+  "wait_before_departure_s": 0
+ },
+ "legs": [
+  {
+   "type": "bus",
+   "route": {
+    "route_id": "1582",
+    "route_short_name": "134UP",
+    "route_long_name": "134UP",
+    "display_name": "134UP"
+   },
+   "trip_id": "1582_07_50",
+   "board": {
+    "stop_id": "106",
+    "stop_name": "Banglow Road / Police Station Roop Nagar",
+    "stop_lat": 28.684767,
+    "stop_lon": 77.203767
+   },
+   "alight": {
+    "stop_id": "216",
+    "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+    "stop_lat": 28.70274039274613,
+    "stop_lon": 77.19380453467598
+   },
+   "board_sequence": 10,
+   "alight_sequence": 18,
+   "intermediate_stop_count": 7,
+   "in_vehicle_s": 617,
+   "stops": [
+    {
+     "stop_id": "106",
+     "stop_name": "Banglow Road / Police Station Roop Nagar",
+     "stop_lat": 28.684767,
+     "stop_lon": 77.203767,
+     "stop_sequence": 10,
+     "arrival": "2026-11-11T08:05:45",
+     "departure": "2026-11-11T08:05:45",
+     "role": "board"
+    },
+    {
+     "stop_id": "631",
+     "stop_name": "Maurice Nagar II",
+     "stop_lat": 28.6865,
+     "stop_lon": 77.205567,
+     "stop_sequence": 11,
+     "arrival": "2026-11-11T08:06:37",
+     "departure": "2026-11-11T08:06:37",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "632",
+     "stop_name": "Daulat Ram Collage",
+     "stop_lat": 28.68811543696251,
+     "stop_lon": 77.20639492136038,
+     "stop_sequence": 12,
+     "arrival": "2026-11-11T08:07:16",
+     "departure": "2026-11-11T08:07:16",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "633",
+     "stop_name": "Shri Ram College",
+     "stop_lat": 28.6891,
+     "stop_lon": 77.2068,
+     "stop_sequence": 13,
+     "arrival": "2026-11-11T08:07:40",
+     "departure": "2026-11-11T08:07:40",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "634",
+     "stop_name": "Patel Chest",
+     "stop_lat": 28.69239763961159,
+     "stop_lon": 77.20848549266712,
+     "stop_sequence": 14,
+     "arrival": "2026-11-11T08:09:00",
+     "departure": "2026-11-11T08:09:00",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "635",
+     "stop_name": "Khalsa College",
+     "stop_lat": 28.694883,
+     "stop_lon": 77.209683,
+     "stop_sequence": 15,
+     "arrival": "2026-11-11T08:10:00",
+     "departure": "2026-11-11T08:10:00",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "568",
+     "stop_name": "GTB Nagar / GTB Nagar Metro Station",
+     "stop_lat": 28.69836833488188,
+     "stop_lon": 77.2057709389146,
+     "stop_sequence": 16,
+     "arrival": "2026-11-11T08:11:48",
+     "departure": "2026-11-11T08:11:48",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "282",
+     "stop_name": "New Police Lines",
+     "stop_lat": 28.699194,
+     "stop_lon": 77.203386,
+     "stop_sequence": 17,
+     "arrival": "2026-11-11T08:12:38",
+     "departure": "2026-11-11T08:12:38",
+     "role": "intermediate"
+    },
+    {
+     "stop_id": "216",
+     "stop_name": "Alpana Cinema (Model Town Mtr Stn)",
+     "stop_lat": 28.70274039274613,
+     "stop_lon": 77.19380453467598,
+     "stop_sequence": 18,
+     "arrival": "2026-11-11T08:16:02",
+     "departure": "2026-11-11T08:16:02",
+     "role": "alight"
+    }
+   ],
+   "geometry": {
+    "status": "ok",
+    "coordinates": [
+     [
+      77.20377,
+      28.684754
+     ],
+     [
+      77.204643,
+      28.684931
+     ],
+     [
+      77.20488,
+      28.685099
+     ],
+     [
+      77.205925,
+      28.687084
+     ],
+     [
+      77.210587,
+      28.696592
+     ],
+     [
+      77.202423,
+      28.699522
+     ],
+     [
+      77.193815,
+      28.702761
+     ]
+    ],
+    "data_basis": "gtfs_shape",
+    "point_count_returned": 7,
+    "tolerance_m": 5.0,
+    "length_m": 3285.1
+   },
+   "departure": "2026-11-11T08:05:45",
+   "arrival": "2026-11-11T08:16:02",
+   "duration_s": 617
+  }
+ ],
+ "labels": [],
+ "ranks": {},
+ "warnings": [],
+ "valid": true,
+ "schedule_basis": "static_gtfs_schedule",
+ "realtime": false,
+ "geometry_status": "ok",
+ "checks": [
+  "each leg is ONE trip; boarding precedes alighting in that trip's own stop sequence",
+  "the trip's service runs on the service date",
+  "boarding/alighting allowed at both stops (pickup_type/drop_off_type)",
+  "no leg passes through its own boarding or alighting stop"
+ ]
+}

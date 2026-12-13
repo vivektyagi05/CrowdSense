@@ -12,6 +12,12 @@ import stopsSearchRoop from './fixtures/stops-search-roop.json';
 import stopsSearchAlpana from './fixtures/stops-search-alpana.json';
 import journeys from './fixtures/journeys-106-216.json';
 import journeysEmpty from './fixtures/journeys-empty.json';
+import plan from './fixtures/plan-106-216.json';
+import planEmpty from './fixtures/plan-empty.json';
+import planNoService from './fixtures/plan-no-service.json';
+import planDetailDirect from './fixtures/plan-detail-direct.json';
+import planDetailTransfer from './fixtures/plan-detail-transfer.json';
+import planDetailWalk from './fixtures/plan-detail-walk.json';
 import stop106 from './fixtures/stop-106.json';
 import stop216 from './fixtures/stop-216.json';
 import stop271 from './fixtures/stop-271.json';
@@ -26,7 +32,8 @@ import servicesActive from './fixtures/services-active.json';
 
 // Every fixture below is a response recorded from the real backend running on the real Delhi GTFS import.
 export const fixtures = {
-  health, summary, validation, agencies, stopsSearchRoop, stopsSearchAlpana, journeys, journeysEmpty,
+  health, summary, validation, agencies, stopsSearchRoop, stopsSearchAlpana, journeys, journeysEmpty, plan, planEmpty, planNoService,
+  planDetailDirect, planDetailTransfer, planDetailWalk,
   stop106, stop216, stop271, departures271, trip72, stoptimes72, route72, route72Trips, routesList, stopsList, servicesActive,
 };
 
@@ -53,6 +60,17 @@ export function defaultHandler(url) {
   let m = /^\/stops\/([^/]+)$/.exec(path);
   if (m) return stops[m[1]] ? json(stops[m[1]]) : notFound(`stop ${m[1]}`);
   if (/^\/stops\/[^/]+\/departures$/.test(path)) return json(departures271);
+  if (path === '/journeys/plan') {
+    if (q.get('departure')?.startsWith('2041')) return json(planNoService);
+    return q.get('origin_stop_id') === '106' ? json(plan) : json(planEmpty);
+  }
+  m = /^\/journeys\/plan\/(.+)$/.exec(path);
+  if (m) {
+    const id = decodeURIComponent(m[1]);
+    const details = [planDetailDirect, planDetailTransfer, planDetailWalk];
+    const hit = details.find((d) => d.id === id);
+    return hit ? json(hit) : json({ error: { code: 'journey_not_found', message: 'A trip in this journey no longer exists in the timetable.' } }, 404);
+  }
   if (path === '/journeys') return q.get('origin_stop_id') === '106' ? json(journeys) : json(journeysEmpty);
   if (path === '/trips/72_06_40') return json(trip72);
   if (path === '/trips/72_06_40/stop-times') return json(stoptimes72);

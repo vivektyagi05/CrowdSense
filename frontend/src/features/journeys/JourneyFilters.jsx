@@ -1,4 +1,5 @@
-import { durationSteps, hasActiveFilters, routesIn } from '../../lib/journeys.js';
+import { hasActiveFilters } from '../../lib/journeys.js';
+import { plannedDurationSteps, plannedRoutesIn } from '../../lib/plan.js';
 import Button from '../../ui/Button.jsx';
 import { Input, Select } from '../../ui/Field.jsx';
 
@@ -7,8 +8,8 @@ import { Input, Select } from '../../ui/Field.jsx';
  * that set (routes present, durations that would exclude something), so none of them can be a no-op.
  */
 export default function JourneyFilters({ journeys, filters, onChange }) {
-  const routes = routesIn(journeys);
-  const steps = durationSteps(journeys);
+  const routes = plannedRoutesIn(journeys);
+  const steps = plannedDurationSteps(journeys);
   const set = (patch) => onChange({ ...filters, ...patch });
   return (
     <form className="filters" aria-label="Filter journeys" onSubmit={(e) => e.preventDefault()}>

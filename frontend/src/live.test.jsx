@@ -23,12 +23,15 @@ describe.skipIf(!live)('live backend', () => {
     fireEvent.change(screen.getByLabelText('Depart after: time'), { target: { value: '05:00' } });
     await user.click(screen.getByRole('button', { name: /Search journeys/ }));
     expect(await screen.findByRole('heading', { level: 2, name: /^\d+ journeys?$/ }, { timeout: 15000 })).toBeInTheDocument();
-    const first = screen.getAllByRole('article')[0];
-    expect(within(first).getByText('06:56')).toBeInTheDocument();
-    await user.click(within(first).getByRole('link', { name: 'View journey' }));
-    expect(await screen.findByText('Trip 72_06_40', {}, { timeout: 15000 })).toBeInTheDocument();
+    // The planner returns direct AND one-transfer journeys; the real direct 114UP trip (06:56 -> 07:06) must be among them.
+    const direct = screen.getAllByRole('article').find((c) => within(c).queryByText('06:56') && within(c).queryByText('114UP'));
+    expect(direct).toBeTruthy();
+    expect(within(direct).getByText('Direct')).toBeInTheDocument();
+    expect(screen.getAllByRole('article').some((c) => within(c).queryByText('1 transfer'))).toBe(true);
+    await user.click(within(direct).getByRole('link', { name: 'View journey' }));
+    expect((await screen.findAllByText('Bus 114UP', {}, { timeout: 15000 })).length).toBeGreaterThan(0);   // timeline leg + map legend
     expect(screen.getByText('7 intermediate stops')).toBeInTheDocument();
-    await user.click(screen.getAllByRole('link', { name: 'Route 114UP' })[0]);
+    await user.click(screen.getByRole('link', { name: /Route 114UP: all stops and trips/ }));
     expect(await screen.findByRole('heading', { level: 1, name: '114UP' }, { timeout: 15000 })).toBeInTheDocument();
     expect(await screen.findByText(/Stops of trip/i, {}, { timeout: 15000 })).toBeInTheDocument();
   }, 60000);

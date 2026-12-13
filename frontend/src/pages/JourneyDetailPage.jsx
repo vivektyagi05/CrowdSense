@@ -8,6 +8,8 @@ import CrowdStatus from '../features/journeys/CrowdStatus.jsx';
 import JourneyTimeline from '../features/journeys/JourneyTimeline.jsx';
 import { useAsync } from '../hooks/useAsync.js';
 import { buildLeg } from '../lib/journeyDetail.js';
+import { isPlannedId } from '../lib/plan.js';
+import PlannedJourneyPage from './PlannedJourneyPage.jsx';
 import { formatDateLong, formatDuration } from '../lib/time.js';
 import { usePageTitle } from '../lib/title.js';
 import { RouteBadge, StatusBadge } from '../ui/Badges.jsx';
@@ -18,7 +20,13 @@ import Stat from '../ui/Stat.jsx';
 const HHMMSS = /^\d{2}:\d{2}:\d{2}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** `/journeys/:tripId`: a Phase 5 planned journey id (`j1.…`) or a legacy single-trip link (Phase 3/4 bookmarks keep working). */
 export default function JourneyDetailPage() {
+  const { tripId } = useParams();
+  return isPlannedId(tripId) ? <PlannedJourneyPage /> : <LegacyTripDetail />;
+}
+
+function LegacyTripDetail() {
   const { tripId } = useParams();
   const [params] = useSearchParams();
   const location = useLocation();

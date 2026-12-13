@@ -4,6 +4,9 @@
 .map { position: relative; }
 .map__frame { position: relative; height: clamp(280px, 52vh, 560px); border: 1px solid var(--control-edge); border-radius: var(--radius-md); overflow: hidden; background: #e9edf1; }
 .map__canvas { position: absolute; inset: 0; }
+/* MapLibre's stylesheet sets `.maplibregl-map { position: relative }` on this same element and loads after ours; without the extra specificity the
+   container collapsed to height 0 and the canvas fell back to MapLibre's 300 px default inside a taller frame. */
+.map__frame .map__canvas.maplibregl-map { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map__canvas:focus-within { outline: 3px solid var(--accent); outline-offset: -3px; }
 .map__controls { position: absolute; top: var(--space-3); right: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); z-index: 2; }
 .map__btn { min-width: 44px; min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--control-edge); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; font-size: var(--text-lg); font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); }
@@ -58,3 +61,19 @@
 .nearby-list__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
 .nearby-list__actions .btn { min-height: 44px; }
 .nearby-journey { margin-top: var(--space-4); display: grid; gap: var(--space-2); }
+
+/* Phase 5: journey detail on phones is a real two-view layout (Itinerary | Map) instead of a sheet that hides the map. */
+.view-switch { display: none; }
+@media (max-width: 767px) {
+  .view-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-pill); overflow: hidden; background: var(--surface); position: sticky; top: 0; z-index: 5; }
+  .view-switch button { min-height: var(--touch-target); border: 0; background: transparent; font: inherit; font-weight: 600; color: var(--text); cursor: pointer; }
+  .view-switch button[aria-pressed='true'] { background: var(--primary); color: var(--primary-contrast); }
+  .view-switch button:focus-visible { outline: none; box-shadow: inset var(--focus-ring); }
+  .map-layout--planned { padding-bottom: 0; }
+  .map-layout--planned .map-layout__details.sheet { position: static; height: auto; box-shadow: none; border-radius: 0; background: transparent; display: block; transition: none; }
+  .map-layout--planned .sheet__handle { display: none; }
+  .map-layout--planned .sheet__body { overflow: visible; padding: 0; }
+  .map-layout--planned[data-view='map'] .map-layout__details { display: none; }
+  .map-layout--planned[data-view='list'] .map-layout__map { display: none; }
+  .map-layout--planned .map__frame { height: min(62dvh, 520px); }
+}
